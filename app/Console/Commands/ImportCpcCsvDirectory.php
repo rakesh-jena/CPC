@@ -273,7 +273,7 @@ class ImportCpcCsvDirectory extends Command
             }
 
             $rows = [];
-            $seen = [];
+            $lineNumbers = [];
             $line = 1;
 
             while (($values = fgetcsv($handle, null, ',', '"', '')) !== false) {
@@ -304,22 +304,112 @@ class ImportCpcCsvDirectory extends Command
                     }
                 }
 
-                $key = [];
-                foreach ($config['key'] as $field) {
-                    $key[] = $row[$field] === null ? '' : (string) $row[$field];
-                }
-                $key = implode('|', $key);
-                if (isset($seen[$key])) {
-                    throw new RuntimeException("Line {$line}: duplicate record key also found on line {$seen[$key]} ({$key}).");
-                }
-                $seen[$key] = $line;
-
                 $rows[] = $row;
+                $lineNumbers[] = $line;
+            }
+
+            if ($dataset === 'work-history') {
+                $this->resolveCareerSequenceConflicts($rows, $lineNumbers);
+            } else {
+                $this->validateUniqueKeys($dataset, $rows, $lineNumbers);
             }
 
             return $rows;
         } finally {
             fclose($handle);
+        }
+    }
+
+    /**
+     * Career sequence numbers are ordering values, not reliable unique IDs.
+     * When a leader has two different appointments with the same sequence,
+     * shift that appointment and all subsequent appointments for that leader
+     * by one. Exact duplicate rows remain validation errors.
+     */
+    private function resolveCareerSequenceConflicts(array &$rows, array $lineNumbers)
+    {
+        $seen = [];
+
+        foreach ($rows as $index => $row) {
+            $key = (string) $row['leader_id'] . '|' . (string) $row['seq'];
+
+            if (!isset($seen[$key])) {
+                $seen[$key] = $index;
+                continue;
+            }
+
+            $previousIndex = $seen[$key];
+            $previous = $rows[$previousIndex];
+            $current = $row;
+            unset($previous['seq'], $current['seq']);
+
+            if (serialize($previous) === serialize($current)) {
+                throw new RuntimeException(
+                    'Line ' . $lineNumbers[$index] .
+                    ': identical duplicate career record also found on line ' .
+                    $lineNumbers[$previousIndex] . ' (' . $key . ').'
+                );
+            }
+
+            $leaderId = (string) $row['leader_id'];
+            $conflictingSequence = (int) $row['seq'];
+
+            // Move this appointment and all later appointments for this leader
+            // forward one position. This preserves the source chronology.
+            for ($later = $index; $later < count($rows); $later++) {
+                if (
+                    (string) $rows[$later]['leader_id'] === $leaderId &&
+                    $rows[$later]['seq'] !== null &&
+                    (int) $rows[$later]['seq'] >= $conflictingSequence
+                ) {
+                    $rows[$later]['seq'] = (int) $rows[$later]['seq'] + 1;
+                }
+            }
+
+            $this->warn(
+                'AUTO-RENUMBER ' . $leaderId . ': CSV line ' . $lineNumbers[$index] .
+                ' had sequence ' . $conflictingSequence . '; changed to ' .
+                ($conflictingSequence + 1) . ' and shifted subsequent career entries for this leader.'
+            );
+
+            // Rebuild keys through the current row after shifting, so later
+            // collisions are detected against the corrected sequence values.
+            $seen = [];
+            for ($prior = 0; $prior <= $index; $prior++) {
+                $priorKey = (string) $rows[$prior]['leader_id'] . '|' . (string) $rows[$prior]['seq'];
+                if (isset($seen[$priorKey])) {
+                    throw new RuntimeException(
+                        'Sequence adjustment still leaves a collision at CSV line ' .
+                        $lineNumbers[$prior] . ' (' . $priorKey . ').'
+                    );
+                }
+                $seen[$priorKey] = $prior;
+            }
+        }
+    }
+
+    /**
+     * Retain strict duplicate checks for datasets whose keys are true record keys.
+     */
+    private function validateUniqueKeys($dataset, array $rows, array $lineNumbers)
+    {
+        $seen = [];
+        foreach ($rows as $index => $row) {
+            $config = $this->datasets[$dataset];
+            $parts = [];
+            foreach ($config['key'] as $field) {
+                $parts[] = $row[$field] === null ? '' : (string) $row[$field];
+            }
+            $key = implode('|', $parts);
+
+            if (isset($seen[$key])) {
+                throw new RuntimeException(
+                    'Line ' . $lineNumbers[$index] .
+                    ': duplicate record key also found on line ' .
+                    $lineNumbers[$seen[$key]] . ' (' . $key . ').'
+                );
+            }
+            $seen[$key] = $index;
         }
     }
 
