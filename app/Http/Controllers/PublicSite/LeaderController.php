@@ -83,7 +83,7 @@ class LeaderController extends Controller
         return view('public.leaders.index', compact('leaders', 'filters'));
     }
 
-    public function show($leader)
+    public function show(Request $request, $leader)
     {
         $profile = DB::table('leaders')->where('leader_id', $leader)->first();
         abort_unless($profile, 404);
@@ -103,12 +103,127 @@ class LeaderController extends Controller
         $network = DB::table('political_networks')->where('leader_id', $leader)->first();
         $inferred = DB::table('inferred_data')->where('leader_id', $leader)->first();
 
+        $minScore = max(0, (int) $request->query('min_score', 4));
+
+        $relationships = DB::table('leader_relationships')
+            ->where(function ($query) use ($leader) {
+                $query->where('leader_id_1', $leader)
+                    ->orWhere('leader_id_2', $leader);
+            })
+            ->where('relationship_score', '>=', $minScore)
+            ->orderByDesc('relationship_score')
+            ->get();
+
+        $neighborIds = [];
+
+        foreach ($relationships as $relationship) {
+            $neighborIds[] = $relationship->leader_id_1 === $leader
+                ? $relationship->leader_id_2
+                : $relationship->leader_id_1;
+        }
+
+        $neighborIds = array_values(array_unique($neighborIds));
+
+        $neighborLeaders = empty($neighborIds)
+            ? collect()
+            : DB::table('leaders')
+                ->whereIn('leader_id', $neighborIds)
+                ->get()
+                ->keyBy('leader_id');
+
+        $scoreScaleMaximum = 21;
+
+        $networkElements = [
+            'nodes' => [],
+            'edges' => [],
+        ];
+
+        $networkElements['nodes'][] = [
+            'data' => [
+                'id' => $profile->leader_id,
+                'name' => $profile->english_name ?: $profile->leader_id,
+                'chineseName' => $profile->chinese_name,
+                'position' => $profile->current_position,
+                'rank' => $profile->rank,
+                'isCentral' => true,
+                'size' => 62,
+            ],
+        ];
+
+        foreach ($relationships as $relationship) {
+
+            $neighborId = $relationship->leader_id_1 === $leader
+                ? $relationship->leader_id_2
+                : $relationship->leader_id_1;
+
+            $neighbor = $neighborLeaders->get($neighborId);
+
+            $name = $neighbor
+                ? ($neighbor->english_name ?: $neighborId)
+                : ($relationship->leader_id_1 === $neighborId
+                    ? ($relationship->leader_1_name ?: $neighborId)
+                    : ($relationship->leader_2_name ?: $neighborId));
+
+            $chineseName = $neighbor ? $neighbor->chinese_name : null;
+            $position = $neighbor ? $neighbor->current_position : null;
+            $rank = $neighbor ? $neighbor->rank : null;
+
+            $score = (int) $relationship->relationship_score;
+
+            $networkElements['nodes'][] = [
+                'data' => [
+                    'id' => $neighborId,
+                    'name' => $name,
+                    'chineseName' => $chineseName,
+                    'position' => $position,
+                    'rank' => $rank,
+                    'isCentral' => false,
+                    'size' => 22 + (($score / $scoreScaleMaximum) * 30),
+                ],
+            ];
+
+            $networkElements['edges'][] = [
+                'data' => [
+                    'id' => 'edge-' . $relationship->id,
+                    'source' => $leader,
+                    'target' => $neighborId,
+                    'score' => $score,
+                    'width' => 1.5 + (($score / $scoreScaleMaximum) * 7),
+                    'relationshipTypes' => $relationship->relationship_types,
+                    'totalEvidence' => (int) $relationship->total_evidence_records,
+                    'careerEvidence' => (int) $relationship->career_evidence_records,
+                    'educationEvidence' => (int) $relationship->education_evidence_records,
+                    'evidenceDetails' => $relationship->evidence_details,
+                ],
+            ];
+        }
+
+        $uniqueNodes = [];
+
+        foreach ($networkElements['nodes'] as $node) {
+            $uniqueNodes[$node['data']['id']] = $node;
+        }
+
+        $networkElements['nodes'] = array_values($uniqueNodes);
+
+        $networkConnectionCount = count($networkElements['edges']);
+
         $careerStats = [
             'appointments' => $career->count(),
             'provinces' => $career->pluck('province')->filter()->unique()->count(),
             'departments' => $career->pluck('department')->filter()->unique()->count(),
         ];
 
-        return view('public.leaders.show', compact('profile', 'career', 'education', 'network', 'inferred', 'careerStats'));
+        return view('public.leaders.show', compact(
+            'profile',
+            'career',
+            'education',
+            'network',
+            'inferred',
+            'careerStats',
+            'networkElements',
+            'minScore',
+            'networkConnectionCount'
+        ));
     }
 }
