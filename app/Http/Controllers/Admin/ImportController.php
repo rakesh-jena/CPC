@@ -294,26 +294,84 @@ class ImportController extends Controller
     private function autoMap($dataset, $headers)
     {
         $mapping = [];
+        $usedIndexes = [];
+
+        // Human-readable headings used by the formatted CPC biodata CSV.
+        // Repeated Location/Time Period headers are assigned in field order:
+        // first to sent-down youth, then to overseas education.
+        $aliases = [
+            'english_name' => ['English Name'],
+            'chinese_name' => ['Chinese Name (Simplified)', 'Chinese Name'],
+            'status' => ['Active/Missing/Expelled/ Under Investigation', 'Active/Missing/Expelled/Under Investigation'],
+            'gender' => ['Gender'],
+            'dob' => ['Date of Birth', 'DOB'],
+            'age' => ['Age'],
+            'birth_location' => ['Place of Birth (County/City/Village)', 'Place of Birth'],
+            'birth_province' => ['Place of Birth (Province)'],
+            'ancestral_home' => ['Ancestral Home'],
+            'ethnicity' => ['Ethnicity'],
+            'cpc_membership_year' => ['CPC Membership Year'],
+            'current_position' => ['Current Position'],
+            'concurrent_position_1' => ['Concurrent Position 1'],
+            'concurrent_position_2' => ['Concurrent Position 2'],
+            'concurrent_position_3' => ['Concurrent Position 3'],
+            'rank' => ['Rank'],
+            'province_of_employment' => ['Province of Employment'],
+            'father_name' => ['Father Name'],
+            'father_position' => ['Father Position (Highest)', 'Father Position'],
+            'father_rank' => ['Father Rank (Highest)', 'Father Rank'],
+            'mother_name' => ['Mother Name'],
+            'mother_position' => ['Mother Position'],
+            'revolutionary_family' => ['Revolutionary Family (Yes/No)', 'Revolutionary Family'],
+            'princeling' => ['Princeling (Yes/No)', 'Princeling'],
+            'spouse_name' => ['Spouse Name'],
+            'spouse_position' => ['Spouse Position'],
+            'number_of_children' => ['Number of Children'],
+            'children_details' => ['Children Details'],
+            'children_occupation' => ['Children Occupation'],
+            'personal_business_holdings' => ['Personal Business Holdings'],
+            'family_business_holdings' => ['Family Business Holdings'],
+            'offshore_assets' => ['Offshore Assets'],
+            'property_holdings' => ['Property Holdings'],
+            'sent_down_youth' => ['Sent Down Youth'],
+            'sent_down_location' => ['Location'],
+            'sent_down_time_period' => ['Time Period'],
+            'overseas_education' => ['Overseas Education (Yes/No)', 'Overseas Education'],
+            'overseas_location' => ['Location'],
+            'overseas_time_period' => ['Time Period'],
+            'diplomatic_posting' => ['Diplomatic Posting (Yes/No)', 'Diplomatic Posting'],
+            'foreign_languages' => ['Foreign Languages'],
+            'foreign_trips_post_2022' => ['Foreign Trips Post 2022'],
+        ];
+
         foreach ($this->fields[$dataset] as $field) {
-            $aliases = [$field, str_replace('_', ' ', $field), strtolower(str_replace('_', ' ', $field))];
-            if ($dataset === 'biodata') {
-                $aliases = array_merge($aliases, [
-                    'Leader ID' => 'leader_id', 'English Name' => 'english_name', 'Chinese Name (Simplified)' => 'chinese_name', 'DOB' => 'dob',
-                ]);
+            $fieldAliases = array_merge(
+                [$field, str_replace('_', ' ', $field)],
+                $dataset === 'biodata' ? ($aliases[$field] ?? []) : []
+            );
+
+            $normalisedAliases = [];
+            foreach ($fieldAliases as $alias) {
+                $normalisedAliases[] = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '_', $alias), '_'));
             }
-            if ($dataset === 'career') $aliases = array_merge($aliases, ['Leader_ID' => 'leader_id', 'Seq' => 'seq', 'Start_Year' => 'start_year', 'End_Year' => 'end_year']);
-            if ($dataset === 'education') $aliases = array_merge($aliases, ['Leader_ID' => 'leader_id', 'Start_Year' => 'start_year', 'End_Year' => 'end_year']);
+
             $found = null;
-            foreach ($headers as $i => $header) {
-                $norm = strtolower(preg_replace('/[^a-z0-9]+/i', '_', trim($header)));
-                foreach ($aliases as $aliasKey => $aliasValue) {
-                    $candidate = is_string($aliasKey) ? $aliasKey : $aliasValue;
-                    $candidate = strtolower(preg_replace('/[^a-z0-9]+/i', '_', trim($candidate)));
-                    if ($norm === $candidate || $norm === strtolower($field)) { $found = $i; break 2; }
+            foreach ($headers as $index => $header) {
+                if (in_array($index, $usedIndexes, true)) {
+                    continue;
+                }
+
+                $normalisedHeader = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '_', $header), '_'));
+                if (in_array($normalisedHeader, $normalisedAliases, true)) {
+                    $found = $index;
+                    $usedIndexes[] = $index;
+                    break;
                 }
             }
+
             $mapping[$field] = $found;
         }
+
         return $mapping;
     }
 
