@@ -346,6 +346,22 @@ class ImportController extends Controller
             'foreign_trips_post_2022' => ['Foreign Trips Post 2022'],
         ];
 
+        // Human-readable headings used by the formatted political-network CSV.
+        // Repeated Location/Time Period headings are consumed in field order:
+        // sent-down youth first, overseas education second.
+        $networkAliases = [
+            'overseas_education' => ['Overseas Education (Yes/No)', 'Overseas Education'],
+            'zhejiang_network' => ['Zhejiang Network (Yes/No)', 'Zhejiang Network'],
+            'fujian_network' => ['Fujian Network (Yes/No)', 'Fujian Network'],
+            'shanghai_network' => ['Shanghai Network (Yes/No)', 'Shanghai Network'],
+            'communist_youth_league' => ['Communist Youth League (Yes/No)', 'Communist Youth League'],
+            'tsinghua_network' => ['Tsinghua Network (Yes/No)', 'Tsinghua Network'],
+            'investigated' => ['Investigated (Yes/No)', 'Investigated'],
+            'party_disciplinary_action' => ['Party Disciplinary Action (Yes/No)', 'Party Disciplinary Action'],
+            'associates_purged' => ['Associates Purged (Yes/No)', 'Associates Purged'],
+            'patron_purged' => ['Patron Purged (Yes/No)', 'Patron Purged'],
+        ];
+
         // Human-readable headings used by the formatted inferred-data CSV.
         $inferredAliases = [
             'stem_background' => ['STEM Background (Yes/No)'],
@@ -398,7 +414,8 @@ class ImportController extends Controller
             $fieldAliases = array_merge(
                 [$field, str_replace('_', ' ', $field)],
                 $dataset === 'biodata' ? ($aliases[$field] ?? []) : [],
-                $dataset === 'inferred_data' ? ($inferredAliases[$field] ?? []) : []
+                $dataset === 'inferred_data' ? ($inferredAliases[$field] ?? []) : [],
+                $dataset === 'political_networks' ? ($networkAliases[$field] ?? []) : []
             );
 
             $normalisedAliases = [];
