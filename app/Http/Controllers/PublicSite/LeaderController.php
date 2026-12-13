@@ -70,7 +70,7 @@ class LeaderController extends Controller
         elseif ($sort === 'rank') $query->orderBy('rank')->orderBy('english_name');
         else $query->orderByRaw('english_name ASC NULLS LAST');
 
-        $leaders = $query->paginate(24)->withQueryString();
+        $leaders = $query->paginate(20)->withQueryString();
 
         $filters = [
             'ranks' => DB::table('leaders')->whereNotNull('rank')->where('rank', '<>', '')->distinct()->orderBy('rank')->pluck('rank'),
