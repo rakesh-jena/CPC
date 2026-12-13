@@ -109,6 +109,15 @@ class LeaderController extends Controller
             ->orderBy('seq')
             ->get();
 
+        // Group concurrent appointments into a single chronological period.
+        $careerPeriods = $career->groupBy(function ($item) {
+            return ($item->start_year === null ? 'unknown' : $item->start_year) . '|' .
+                ($item->end_year === null ? 'unknown' : $item->end_year);
+        })->sortBy(function ($appointments) {
+            $first = $appointments->first();
+            return $first->start_year === null ? PHP_INT_MAX : (int) $first->start_year;
+        });
+
         $education = DB::table('education_training')
             ->where('leader_id', $leader)
             ->orderByRaw('start_year ASC NULLS LAST')
@@ -238,6 +247,7 @@ class LeaderController extends Controller
         return view('public.leaders.show', compact(
             'profile',
             'career',
+            'careerPeriods',
             'education',
             'network',
             'inferred',
