@@ -57,6 +57,7 @@ Route::prefix('admin')->middleware('web')->name('admin.')->group(function(){
         Route::get('/imports/new',[ImportController::class,'create'])->middleware('admin.role:super_admin,editor')->name('imports.create');
         Route::post('/imports/upload',[ImportController::class,'upload'])->middleware('admin.role:super_admin,editor')->name('imports.upload');
         Route::get('/imports/map/{token}',[ImportController::class,'map'])->middleware('admin.role:super_admin,editor')->name('imports.map');
+        Route::get('/imports/preview/{token}',[ImportController::class,'preview'])->middleware('admin.role:super_admin,editor');
         Route::post('/imports/preview/{token}',[ImportController::class,'preview'])->middleware('admin.role:super_admin,editor')->name('imports.preview');
         Route::post('/imports/commit/{token}',[ImportController::class,'commit'])->middleware('admin.role:super_admin,reviewer')->name('imports.commit');
         Route::delete('/imports/cancel/{token}',[ImportController::class,'cancel'])->middleware('admin.role:super_admin,editor')->name('imports.cancel');
