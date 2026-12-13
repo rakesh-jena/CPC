@@ -175,9 +175,32 @@ class ImportController extends Controller
 
                 foreach ($mappedRows as $row) {
                     if ($dataset === 'career') {
-                        $key = ['leader_id' => $row['leader_id'], 'seq' => (int) $row['seq']];
-                        $exists = DB::table($target)->where($key)->exists();
-                        DB::table($target)->updateOrInsert($key, $this->cleanRow($row, array_keys($key)));
+                        // Sequence numbers may be shared by concurrent appointments.
+                        // Match a career record by its complete identity, not leader + seq alone.
+                        $identity = ['leader_id', 'seq', 'position', 'department', 'start_year', 'end_year'];
+                        $query = DB::table($target);
+                        foreach ($identity as $field) {
+                            $row[$field] === null
+                                ? $query->whereNull($field)
+                                : $query->where($field, $row[$field]);
+                        }
+                        $existing = $query->first();
+                        if ($existing) {
+                            $update = $this->cleanRow($row, $identity);
+                            if ($update) {
+                                $updateQuery = DB::table($target);
+                                foreach ($identity as $field) {
+                                    $row[$field] === null
+                                        ? $updateQuery->whereNull($field)
+                                        : $updateQuery->where($field, $row[$field]);
+                                }
+                                $updateQuery->update($update);
+                            }
+                            $exists = true;
+                        } else {
+                            DB::table($target)->insert($row);
+                            $exists = false;
+                        }
                     } elseif ($dataset === 'education') {
                         $query = DB::table($target)->where('leader_id', $row['leader_id'])->where('type', $row['type'])->where('institution', $row['institution']);
                         if ($row['start_year'] !== null) $query->where('start_year', $row['start_year']);
@@ -490,7 +513,11 @@ class ImportController extends Controller
     private function duplicateKey($dataset, $row)
     {
         if (!$row['leader_id']) return null;
-        if ($dataset === 'career') return $row['leader_id'] . ':' . $row['seq'];
+        if ($dataset === 'career') {
+            // Concurrent appointments can share a sequence and date range.
+            // Only a fully identical career row is a duplicate.
+            return hash('sha256', serialize($row));
+        }
 
         // Education/training can legitimately contain multiple records for
         // the same leader, institution and year (different degrees, majors,
