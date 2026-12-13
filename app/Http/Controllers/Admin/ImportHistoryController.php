@@ -9,7 +9,7 @@ class ImportHistoryController extends Controller {
         $q=DB::table('import_history')->leftJoin('users','users.id','=','import_history.user_id')->select('import_history.*','users.name as user_name');
         if($status!=='') $q->where('import_history.status',$status);
         if($dataset!=='') $q->where('import_history.dataset',$dataset);
-        if($term!=='') $q->where(function($w)use($term){$w->where('import_history.filename','ilike','%'.$term.'%')->orWhere('users.name','ilike','%'.$term.'%')->orWhere('import_history.error_summary','ilike','%'.$term.'%');});
+        if($term!=='') $q->where(function($w)use($term){$w->where('import_history.filename','like','%'.$term.'%')->orWhere('users.name','like','%'.$term.'%')->orWhere('import_history.error_summary','like','%'.$term.'%');});
         $imports=$q->orderByDesc('created_at')->paginate(30)->withQueryString();
         $statuses=DB::table('import_history')->distinct()->orderBy('status')->pluck('status');
         $datasets=DB::table('import_history')->distinct()->orderBy('dataset')->pluck('dataset');
