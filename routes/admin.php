@@ -14,6 +14,11 @@ use App\Http\Controllers\Admin\ImportHistoryController;
 use App\Http\Controllers\Admin\DataQualityController;
 
 Route::prefix('admin')->middleware('web')->name('admin.')->group(function(){
+    // Keep the admin root URL useful: authenticated admins go straight to the dashboard.
+    Route::get('/', function () {
+        return redirect()->route('admin.dashboard');
+    })->middleware(['auth','admin.role'])->name('home');
+
     Route::get('/login',[AuthController::class,'showLogin'])->name('login');
     Route::post('/login',[AuthController::class,'login'])->name('login.submit');
     Route::middleware(['auth','admin.role'])->group(function(){
