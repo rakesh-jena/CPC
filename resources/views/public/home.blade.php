@@ -7,31 +7,37 @@
     <div class="hero-grid"></div>
     <div class="container hero-inner">
         <div class="hero-copy">
-            <div class="eyebrow light"><span class="eyebrow-line"></span> A RESEARCH DATABASE</div>
-            <h1>Understanding the people <em>behind power.</em></h1>
+            <div class="eyebrow light hero-kicker"><span class="eyebrow-line"></span> DECODING CHINA'S NATIONAL AND PROVINCIAL LEADERSHIPS</div>
+            <h1>Decoding China's <em>National and Provincial Leaderships.</em></h1>
             <p class="hero-lede">Explore the biographies, career trajectories, education and professional networks of China's political leadership through a structured, searchable database.</p>
-            <div class="hero-actions">
-                <a class="btn btn-gold" href="{{ route('public.leaders.index') }}">Explore the directory <span>↗</span></a>
-                <a class="text-link light-link" href="#methodology">About this project <span>↓</span></a>
-            </div>
+            <a class="btn btn-access" href="{{ route('public.leaders.index') }}">Access Database <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-side">
-            <div class="hero-index">01 <span>/ RESEARCH</span></div>
-            <div class="hero-note">A structured view of leadership biographies, career paths and institutional experience.</div>
-            <div class="hero-rule"></div>
-            <div class="hero-note muted">Search. Compare. Trace career trajectories.</div>
-        </div>
-    </div>
-    <div class="hero-bottom container"><span>CHINESE POLITICAL LEADERSHIP</span><span>DATA-LED RESEARCH</span><span>PUBLIC DATABASE</span></div>
-</section>
 
-<section class="stats-section">
-    <div class="container stats-grid">
-        <div class="stats-intro"><span class="eyebrow">THE DATABASE</span><h2>Leadership, mapped.</h2><p>Explore structured records across biography, appointments and education.</p></div>
-        <div class="stat"><strong>{{ number_format($stats['leaders']) }}</strong><span>Leader profiles</span></div>
-        <div class="stat"><strong>{{ number_format($stats['career_records']) }}</strong><span>Career records</span></div>
-        <div class="stat"><strong>{{ number_format($stats['education_records']) }}</strong><span>Education records</span></div>
-        <div class="stat"><strong>{{ number_format($stats['provinces']) }}</strong><span>Provinces represented</span></div>
+        <aside class="hero-impact" aria-label="Database impact">
+            <div class="eyebrow light"><span class="eyebrow-line"></span> A RESEARCH DATABASE</div>
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <strong>{{ number_format($stats['leaders']) }}</strong>
+                    <span>Leadership profiles</span>
+                </div>
+                <div class="impact-item">
+                    <strong>{{ number_format($stats['career_records']) }}</strong>
+                    <span>Career records</span>
+                </div>
+                <div class="impact-item">
+                    <strong>{{ number_format($stats['education_records']) }}</strong>
+                    <span>Education records</span>
+                </div>
+                <div class="impact-item">
+                    <strong>{{ number_format($stats['provinces']) }}</strong>
+                    <span>Provinces represented</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <div class="hero-bottom container">
+        <span>Product of Organisation for Research on China and Asia (ORCA) and ORCA Consultancy</span>
+        <span>PUBLIC RESEARCH DATABASE</span>
     </div>
 </section>
 
@@ -66,7 +72,7 @@
 <section class="method-section" id="methodology">
     <div class="container method-grid">
         <div><span class="eyebrow light">ABOUT THE PROJECT</span><h2>Context matters.<br><em>Evidence matters more.</em></h2></div>
-        <div class="method-copy"><p>CPC Leadership is designed as a structured research resource for examining China's political elite. It brings together biographical information, career appointments, education and selected professional-network indicators in one searchable interface.</p><p>Records may vary in completeness. Analytical or inferred indicators are separated from biographical records and should be read as research assessments, not established facts. Users should consult original sources and apply their own judgement.</p><a class="btn btn-outline-light" href="{{ route('public.leaders.index') }}">Start your research <span>↗</span></a></div>
+        <div class="method-copy"><p>CPC Leadership is designed as a structured research resource for examining China's political elite. It brings together biographical information, career appointments, education and selected professional-network indicators in one searchable interface.</p><p>Records may vary in completeness. Analytical or inferred indicators are separated from biographical records and should be read as research assessments, not established facts. Users should consult original sources and apply their own judgement.</p></div>
     </div>
 </section>
 @endsection
