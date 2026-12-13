@@ -527,6 +527,30 @@
 
         }
 
+        function addEvidenceDetailsBlock(value) {
+
+            if (
+                value === null ||
+                value === undefined ||
+                value === ''
+            ) {
+                return '';
+            }
+
+            return (
+                '<div class="network-detail-block evidence-details-block">' +
+                '<strong>Evidence details</strong>' +
+                '<p class="evidence-details-text">' +
+                escapeHtml(String(value)) +
+                '</p>' +
+                '<button type="button" class="evidence-read-more" aria-expanded="false">' +
+                'Read more' +
+                '</button>' +
+                '</div>'
+            );
+
+        }
+
         function showNode(node) {
 
             const d = node.data();
@@ -609,10 +633,21 @@
                     d.educationEvidence
                 ) +
 
-                addDetailBlock(
-                    'Evidence details',
+                addEvidenceDetailsBlock(
                     d.evidenceDetails
                 );
+
+            const evidenceToggle = detailEl.querySelector('.evidence-read-more');
+
+            if (evidenceToggle) {
+                evidenceToggle.addEventListener('click', function() {
+                    const evidenceText = detailEl.querySelector('.evidence-details-text');
+                    const expanded = evidenceText.classList.toggle('is-expanded');
+
+                    evidenceToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                    evidenceToggle.textContent = expanded ? 'Read less' : 'Read more';
+                });
+            }
 
         }
 
