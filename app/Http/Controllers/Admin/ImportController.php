@@ -77,7 +77,7 @@ class ImportController extends Controller
         $absolute = Storage::path($path);
         $historyId=(string)Str::uuid();
         DB::table('import_history')->insert(['id'=>$historyId,'user_id'=>auth()->id(),'dataset'=>$dataset,'filename'=>$uploaded->getClientOriginalName(),'storage_path'=>$path,'file_hash'=>hash_file('sha256',$absolute),'status'=>'uploaded','created_at'=>now(),'updated_at'=>now()]);
-        [$headers, $rows, $errors] = $this->readCsv($absolute, 5000);
+        [$headers, $rows, $errors] = $this->readCsv($absolute, 20000);
 
         if (!$headers) {
             Storage::delete($path);
@@ -483,7 +483,7 @@ class ImportController extends Controller
             }
             $mappedRows[] = $row;
         }
-        if (count($job['rows']) >= 5000) $validationErrors[] = 'Preview is limited to 5,000 rows. Split larger files before importing.';
+        if (count($job['rows']) >= 20000) $validationErrors[] = 'Preview is limited to 20,000 rows. Split larger files before importing.';
         return [$mappedRows, $validationErrors, $duplicates, $diffs];
     }
 
