@@ -11,7 +11,7 @@ class UserController extends Controller {
     public function index(Request $r){
         $term=trim($r->input('q','')); $role=$r->input('role',''); $active=$r->input('active','');
         $query=DB::table('users');
-        if($term!=='') $query->where(function($w)use($term){$w->where('name','ilike','%'.$term.'%')->orWhere('email','ilike','%'.$term.'%');});
+        if($term!=='') $query->where(function($w)use($term){$w->where('name','like','%'.$term.'%')->orWhere('email','like','%'.$term.'%');});
         if($role!=='') $query->where('role',$role);
         if($active!=='') $query->where('is_active',$active==='1');
         $users=$query->orderBy('name')->paginate(25)->withQueryString();
