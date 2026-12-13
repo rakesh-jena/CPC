@@ -6,24 +6,25 @@
 @section('content')
     <section class="profile-hero">
         <div class="container">
-            <div class="breadcrumb"><a href="{{ route('public.home') }}">Home</a><span>/</span><a
-                    href="{{ route('public.leaders.index') }}">Leader
-                    directory</a><span>/</span><span>{{ $profile->leader_id }}</span></div>
+            <div class="breadcrumb"><a href="{{ route('public.home') }}">Home</a><span>/</span><a href="{{ route('public.leaders.index') }}">Leader directory</a></div>
             <div class="profile-heading">
                 <div class="profile-monogram">
                     {{ mb_substr($profile->english_name ?: $profile->chinese_name ?: $profile->leader_id, 0, 1) }}</div>
                 <div>
-                    <div class="eyebrow light">LEADER PROFILE <span class="profile-code">{{ $profile->leader_id }}</span>
-                    </div>
-                    <h1>{{ $profile->english_name ?: $profile->chinese_name ?: 'Name unavailable' }}</h1>
-                    @if ($profile->english_name && $profile->chinese_name)
-                        <div class="profile-chinese">{{ $profile->chinese_name }}</div>
-                    @endif
-                    <p>
-                        {{ $profile->current_position ?: 'Current position not listed' }}</p>
+                    <h1 class="profile-name">
+                        {{ $profile->english_name ?: $profile->chinese_name ?: 'Name unavailable' }}
+                        @if ($profile->english_name && $profile->chinese_name)
+                            <span class="profile-chinese">{{ $profile->chinese_name }}</span>
+                        @endif
+                    </h1>
+                    <p class="profile-current-position">{{ $profile->current_position ?: "Current position not listed" }}</p>
                     <div class="profile-tags">
-                        <span>{{ $profile->rank ?: 'Rank not listed' }}</span><span>{{ $profile->province_of_employment ?: 'Province not listed' }}</span>
+                        @if ($profile->rank)<span class="profile-rank">{{ $profile->rank }}</span>@endif
+                        @if ($profile->status)<span class="profile-status">{{ $profile->status }}</span>@endif
                     </div>
+                    @if ($profile->province_of_employment)
+                        <div class="profile-province">{{ $profile->province_of_employment }}</div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -37,9 +38,7 @@
 
             <section class="profile-block" id="biography">
                 <div class="block-heading">
-                    <div><span class="eyebrow">01 / BIOGRAPHY</span>
-                        <h2>Personal background</h2>
-                    </div>
+                    <div><h2>Personal background</h2></div>
                 </div>
                 <div class="data-grid">
                     @foreach (['English name' => 'english_name', 'Chinese name' => 'chinese_name', 'Leader ID' => 'leader_id', 'Gender' => 'gender', 'Date of birth' => 'dob', 'Age' => 'age', 'Birth location' => 'birth_location', 'Birth province' => 'birth_province', 'Ancestral home' => 'ancestral_home', 'Ethnicity' => 'ethnicity', 'CPC membership year' => 'cpc_membership_year', 'Status' => 'status', 'Current position' => 'current_position', 'Concurrent position 1' => 'concurrent_position_1', 'Concurrent position 2' => 'concurrent_position_2', 'Concurrent position 3' => 'concurrent_position_3', 'Rank' => 'rank', 'Province of employment' => 'province_of_employment'] as $label => $field)
