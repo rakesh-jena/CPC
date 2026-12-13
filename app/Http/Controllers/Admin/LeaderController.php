@@ -63,7 +63,8 @@ class LeaderController extends Controller
 
     public function show($leaderId)
     {
-        $leader = DB::table('leaders')->where('leader_id', $leaderId)->firstOrFail();
+        $leader = DB::table('leaders')->where('leader_id', $leaderId)->first();
+        abort_if(!$leader, 404, 'Leader not found.');
         $career = DB::table('career_history')->where('leader_id', $leaderId)->orderBy('seq')->get();
         $education = DB::table('education_training')->where('leader_id', $leaderId)->orderBy('start_year')->orderBy('education_id')->get();
         $network = DB::table('political_networks')->where('leader_id', $leaderId)->first();
@@ -73,15 +74,17 @@ class LeaderController extends Controller
 
     public function edit($leaderId)
     {
-        $leader = DB::table('leaders')->where('leader_id', $leaderId)->firstOrFail();
+        $leader = DB::table('leaders')->where('leader_id', $leaderId)->first();
+        abort_if(!$leader, 404, 'Leader not found.');
         return view('admin.leaders.form', compact('leader') + ['mode' => 'edit']);
     }
 
     public function update(Request $request, $leaderId)
     {
-        DB::table('leaders')->where('leader_id', $leaderId)->firstOrFail();
+        $leader = DB::table('leaders')->where('leader_id', $leaderId)->first();
+        abort_if(!$leader, 404, 'Leader not found.');
         $data = $this->validated($request);
-        $old=(array)DB::table('leaders')->where('leader_id', $leaderId)->first();
+        $old = (array) $leader;
         DB::table('leaders')->where('leader_id', $leaderId)->update($data);
         AuditService::log('updated','leader',$leaderId,$old,$data,'Leader updated');
         return redirect()->route('admin.leaders.show', $leaderId)->with('success', 'Leader updated successfully.');
