@@ -29,8 +29,8 @@ class LeaderController extends Controller
         if ($q !== '') {
             $query->where(function ($w) use ($q) {
                 $like = '%' . $q . '%';
-                $w->where('leader_id', 'ilike', $like)->orWhere('english_name', 'ilike', $like)
-                  ->orWhere('chinese_name', 'ilike', $like)->orWhere('current_position', 'ilike', $like);
+                $w->where('leader_id', 'like', $like)->orWhere('english_name', 'like', $like)
+                  ->orWhere('chinese_name', 'like', $like)->orWhere('current_position', 'like', $like);
             });
         }
         if ($status !== '') $query->whereRaw('trim(status) = ?', [$status]);
