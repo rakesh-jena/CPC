@@ -247,7 +247,7 @@
                             @endif
                         @endforeach
                     </div>
-                @else<div class="empty-inline">No analytical indicators are available for this profile.</div>
+                @else<div class="empty-inline">—</div>
                 @endif
             </section>
             <div class="back-link"><a class="text-link" href="{{ route('public.leaders.index') }}">← Back to directory</a>
