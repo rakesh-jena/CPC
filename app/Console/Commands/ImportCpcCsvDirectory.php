@@ -250,7 +250,7 @@ class ImportCpcCsvDirectory extends Command
         }
 
         try {
-            $headers = fgetcsv($handle, 0, ',', '"', '');
+            $headers = fgetcsv($handle, null, ',', '"', '');
             if (!$headers) {
                 throw new RuntimeException('CSV is empty or has no header row.');
             }
@@ -276,7 +276,7 @@ class ImportCpcCsvDirectory extends Command
             $seen = [];
             $line = 1;
 
-            while (($values = fgetcsv($handle, 0, ',', '"', '')) !== false) {
+            while (($values = fgetcsv($handle, null, ',', '"', '')) !== false) {
                 $line++;
                 if ($values === [null] || $values === []) {
                     continue;
