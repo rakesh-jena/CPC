@@ -172,3 +172,48 @@
  .leader-chinese{font-size:13px}
  .leader-name-line h3{font-size:14px}
 }
+
+/* =========================================================
+   LEADER PROFILE — CLEAN HEADER & SECTION HIERARCHY
+   ========================================================= */
+.profile-heading{position:relative;align-items:center;padding:8px 190px 8px 0;min-height:175px}
+.profile-heading>div:last-child{min-width:0}
+.profile-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:17px;font:600 clamp(42px,5vw,62px)/1.08 var(--serif);letter-spacing:-1.8px;margin:0 0 12px}
+.profile-heading .profile-chinese{display:inline-block;font-family:var(--serif);font-size:clamp(23px,2.4vw,30px);font-weight:500;letter-spacing:1px;line-height:1.25;color:var(--gold2);vertical-align:baseline}
+.profile-heading .profile-current-position{font-size:17px;line-height:1.55;font-weight:700;color:#e0e6ed;margin:8px 0 14px;max-width:850px}
+.profile-heading .profile-tags{display:flex;align-items:center;gap:9px}
+.profile-heading .profile-tags span{font-size:11px;font-weight:600;padding:7px 12px;letter-spacing:.15px}
+.profile-heading .profile-tags .profile-rank{background:rgba(255,255,255,.12);color:#e0e6ed}
+.profile-heading .profile-tags .profile-status{background:rgba(255,255,255,.07);color:#c3ceda;border:1px solid rgba(255,255,255,.13)}
+.profile-province{position:absolute;right:0;top:12px;max-width:260px;text-align:right;background:rgba(255,255,255,.1);border:1px solid rgba(199,163,90,.48);color:var(--gold2);padding:12px 17px;font-size:16px;font-weight:700;letter-spacing:.3px}
+.profile-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;width:100%;overflow:visible}
+.profile-tabs a{display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 12px;font-size:12px;font-weight:700;text-align:center;border-right:1px solid #edf0f2;transition:background .2s,color .2s}
+.profile-tabs a:last-child{border-right:0}
+.profile-tabs a:hover{background:#f7f8f9;color:var(--orca-red)}
+.profile-block{padding:34px;margin-top:20px}
+.profile-block#biography .block-heading{margin-bottom:25px}
+.profile-block#biography .block-heading h2{font:600 clamp(34px,4vw,44px)/1.15 var(--serif);letter-spacing:-.8px;margin:0;color:var(--navy)}
+@media(max-width:800px){
+ .profile-heading{padding:62px 0 0;min-height:0;align-items:flex-start}
+ .profile-province{top:0;left:0;right:auto;max-width:100%;font-size:13px;padding:9px 12px}
+ .profile-name{font-size:clamp(36px,7vw,48px);gap:10px}
+ .profile-heading .profile-chinese{font-size:23px}
+ .profile-heading .profile-current-position{font-size:15px}
+ .profile-tabs{grid-template-columns:repeat(5,minmax(125px,1fr));overflow-x:auto}
+ .profile-tabs a{min-height:56px;font-size:11px;padding:12px 9px}
+ .profile-block{padding:24px 18px}
+}
+@media(max-width:520px){
+ .profile-hero{padding:22px 0 42px}
+ .breadcrumb{margin-bottom:22px}
+ .profile-heading{gap:13px;padding-top:58px}
+ .profile-monogram{width:52px;height:52px;flex-basis:52px;font-size:22px}
+ .profile-heading h1.profile-name{font-size:35px;letter-spacing:-1px}
+ .profile-heading .profile-chinese{font-size:20px}
+ .profile-heading .profile-current-position{font-size:13px;line-height:1.55}
+ .profile-heading .profile-tags span{font-size:10px;padding:6px 9px}
+ .profile-province{font-size:12px}
+ .profile-tabs{grid-template-columns:repeat(5,minmax(112px,1fr))}
+ .profile-tabs a{min-height:52px;font-size:10px}
+ .profile-block#biography .block-heading h2{font-size:32px}
+}
