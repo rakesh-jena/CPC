@@ -13,7 +13,7 @@
 @if($unmappedHeaders)
 <div class="alert warning">
     <strong>CSV columns not mapped</strong>
-    <p>These source columns will not be imported unless you map them. If they represent new data, add the corresponding destination field to the import mapping and database first.</p>
+    <p>These source headers are not part of the current import template and will be ignored. If they contain new data you want to import, the import mapping must first be updated in the Laravel code and the corresponding database column must be added.</p>
     <ul>@foreach($unmappedHeaders as $header)<li><code>{{ $header }}</code></li>@endforeach</ul>
 </div>
 @endif
