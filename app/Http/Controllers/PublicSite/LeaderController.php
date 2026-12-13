@@ -118,6 +118,12 @@ class LeaderController extends Controller
         $network = DB::table('political_networks')->where('leader_id', $leader)->first();
         $inferred = DB::table('inferred_data')->where('leader_id', $leader)->first();
 
+        $networkAvailable = DB::table('leader_relationships')
+            ->where(function ($query) use ($leader) {
+                $query->where('leader_id_1', $leader)
+                    ->orWhere('leader_id_2', $leader);
+            })->exists();
+
         $minScore = max(0, (int) $request->query('min_score', 4));
 
         $relationships = DB::table('leader_relationships')
@@ -238,7 +244,8 @@ class LeaderController extends Controller
             'careerStats',
             'networkElements',
             'minScore',
-            'networkConnectionCount'
+            'networkConnectionCount',
+            'networkAvailable'
         ));
     }
 }
