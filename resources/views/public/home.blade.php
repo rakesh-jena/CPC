@@ -7,7 +7,6 @@
     <div class="hero-grid"></div>
     <div class="container hero-inner">
         <div class="hero-copy">
-            <div class="eyebrow light hero-kicker"><span class="eyebrow-line"></span> DECODING CHINA'S NATIONAL AND PROVINCIAL LEADERSHIPS</div>
             <h1>Decoding China's <em>National and Provincial Leaderships.</em></h1>
             <p class="hero-lede">Explore the biographies, career trajectories, education and professional networks of China's political leadership through a structured, searchable database.</p>
             <a class="btn btn-access" href="{{ route('public.leaders.index') }}">Access Database <span aria-hidden="true">→</span></a>
