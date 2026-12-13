@@ -346,10 +346,59 @@ class ImportController extends Controller
             'foreign_trips_post_2022' => ['Foreign Trips Post 2022'],
         ];
 
+        // Human-readable headings used by the formatted inferred-data CSV.
+        $inferredAliases = [
+            'stem_background' => ['STEM Background (Yes/No)'],
+            'central_party_school' => ['Central Party School (Yes/No)'],
+            'provincial_party_school' => ['Provincial Party School (Yes/No)'],
+            'national_academy_of_governance' => ['National Academy of Governance (Yes/No)'],
+            'military_academy' => ['Military Academy (Yes/No)'],
+            'worked_abroad' => ['Worked Abroad (Yes/No)'],
+            'diplomatic_posting' => ['Diplomatic Posting (Yes/No)'],
+            'total_working_years_party_member' => ['Total Working Years (as Party Member)'],
+            'local_government_experience' => ['Local Government Experience (Yes/No)'],
+            'provincial_government_experience' => ['Provincial Government Experience (Yes/No)'],
+            'provincial_party_experience' => ['Provincial Party Experience (Yes/No)'],
+            'central_government_experience' => ['Central Government Experience (Yes/No)'],
+            'central_party_experience' => ['Central Party Experience (Yes/No)'],
+            'soe_experience' => ['SOE Experience (Yes/No)'],
+            'pla_experience' => ['PLA Experience (Yes/No)'],
+            'economic_policy_experience' => ['Economic Policy Experience (Yes/No)'],
+            'financial_policy_experience' => ['Financial Policy Experience (Yes/No)'],
+            'technology_policy_experience' => ['Technology Policy Experience (Yes/No)'],
+            'foreign_affairs_experience' => ['Foreign Affairs Experience (Yes/No)'],
+            'propaganda_experience' => ['Propaganda Experience (Yes/No)'],
+            'party_organization_experience' => ['Party Organization Experience (Yes/No)'],
+            'ccdi_experience' => ['CCDI Experience (Yes/No)'],
+            'internal_security_experience' => ['Internal Security Experience (Yes/No)'],
+            'agriculture_rural_affairs' => ['Agriculture and Rural Affairs (Yes/No)'],
+            'industrial_policy_experience' => ['Industrial Policy Experience (Yes/No)'],
+            'pla_service_experience' => ['PLA Service Experience (Yes/No)'],
+            'central_military_commission_experience' => ['Central Military Commission Experience (Yes/No)'],
+            'defence_industry_experience' => ['Defence Industry Experience (Yes/No)'],
+            'coastal_experience' => ['Coastal Experience (Yes/No)'],
+            'inland_experience' => ['Inland Experience (Yes/No)'],
+            'border_province_experience' => ['Border Province Experience (Yes/No)'],
+            'minority_region_experience' => ['Minority Region Experience(Yes/No)', 'Minority Region Experience (Yes/No)'],
+            'municipality_experience' => ['Municipality Experience (Yes/No)'],
+            'years_to_county' => ['Total Years to County Level'],
+            'years_to_prefecture' => ['Total Years to Prefecture'],
+            'years_to_province' => ['Total Years to Province'],
+            'years_to_center' => ['Total Years to Center'],
+            'years_to_politburo' => ['Total Years to Politburo'],
+            'years_to_psc' => ['Total Years to PSC'],
+            'served_in_secretariat' => ['Served in Secretariat (Yes/No)'],
+            'served_in_ccdi_leadership' => ['Served in CCDI Leadership (Yes/No)'],
+            'served_in_npc_leadership' => ['Served in NPC Leadership (Yes/No)'],
+            'served_in_cppcc_leadership' => ['Served in CPPCC Leadership (Yes/No)'],
+            'member_of_cmc' => ['Member of Central Military Commission (Yes/No)'],
+        ];
+
         foreach ($this->fields[$dataset] as $field) {
             $fieldAliases = array_merge(
                 [$field, str_replace('_', ' ', $field)],
-                $dataset === 'biodata' ? ($aliases[$field] ?? []) : []
+                $dataset === 'biodata' ? ($aliases[$field] ?? []) : [],
+                $dataset === 'inferred_data' ? ($inferredAliases[$field] ?? []) : []
             );
 
             $normalisedAliases = [];
