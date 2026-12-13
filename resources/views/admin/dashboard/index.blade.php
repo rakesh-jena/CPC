@@ -35,7 +35,7 @@
 </div>
 
 <section class="dashboard-panel audit-panel">
-    <div class="panel-heading"><div><span class="panel-icon panel-icon-dark"><i class="bi bi-activity"></i></span><div><h3>Recent admin activity</h3><p>A short history of changes made in the workspace</p></div></div><a href="{{ route('admin.audit.index') }}" class="small-action">Open audit log</a></div>
+    <div class="panel-heading"><div><span class="panel-icon panel-icon-dark"><i class="bi bi-activity"></i></span><div><h3>Recent admin activity</h3><p>A short history of changes made in the workspace</p></div></div>@if(auth()->user()->role === 'super_admin')<a href="{{ route('admin.audit.index') }}" class="small-action">Open audit log</a>@endif</div>
     @forelse($recentAudit as $a)
         <div class="audit-item"><span class="audit-dot"></span><div class="audit-copy"><strong>{{ $a->description ?: ucwords(str_replace('_',' ',$a->action)) }}</strong><small>{{ $a->user_name ?? 'System' }} · {{ $a->created_at }}</small></div><span class="audit-action">{{ ucwords(str_replace('_',' ',$a->action)) }}</span></div>
     @empty
