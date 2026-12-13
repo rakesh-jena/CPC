@@ -30,3 +30,69 @@
 @media(max-width:1150px){.dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-content.container{padding:27px 24px}}
 @media(max-width:850px){.admin-shell{display:block}.admin-sidebar{position:relative;width:100%;height:auto;min-height:0;padding:13px 16px}.admin-brand{padding:0 4px 12px}.sidebar-caption,.sidebar-bottom{display:none}.sidebar-nav{display:flex;overflow-x:auto;padding-bottom:3px}.sidebar-nav a{white-space:nowrap;padding:9px 11px}.sidebar-nav a span{font-size:10px}.admin-topbar{height:60px;padding:0 20px}.admin-content.container{padding:24px 20px}.dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dashboard-stat{padding:13px}.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-heading h1{font-size:21px}.dashboard-date{display:none}.admin-content.container{padding:20px 13px}.dashboard-panel{padding:15px}.admin-footer{font-size:9px}.system-status{display:none}}
+
+
+/* Readability pass: increase typography across the admin workspace */
+.admin-body{font-size:15px;line-height:1.6}
+.sidebar-nav a{font-size:13px;padding:12px 13px}
+.sidebar-nav a i{font-size:17px}
+.sidebar-caption{font-size:10px}
+.brand-copy strong{font-size:15px}
+.brand-copy small{font-size:10px}
+.sidebar-user strong{font-size:12px}
+.sidebar-user small,.sidebar-profile,.sidebar-logout{font-size:12px}
+.admin-topbar>div:first-child strong{font-size:15px}
+.topbar-eyebrow{font-size:10px}
+.system-status{font-size:11px}
+.admin-content.container{font-size:15px}
+.dashboard-heading h1{font-size:28px}
+.dashboard-heading p{font-size:14px}
+.eyebrow-label{font-size:11px}
+.dashboard-date{font-size:12px}
+.dashboard-stat{padding:19px}
+.stat-icon{width:38px;height:38px;font-size:18px}
+.stat-label{font-size:12px}
+.dashboard-stat>strong{font-size:29px}
+.dashboard-stat>small{font-size:11px}
+.dashboard-section-heading h2{font-size:17px}
+.dashboard-section-heading p{font-size:12px}
+.text-action,.small-action{font-size:12px}
+.dashboard-panel{padding:22px}
+.panel-heading h3{font-size:14px}
+.panel-heading p{font-size:11px}
+.panel-kicker{font-size:10px}
+.quality-item{padding:11px 0}
+.quality-name{font-size:12px}
+.quality-item strong{font-size:13px}
+.activity-symbol{width:34px;height:34px;font-size:16px}
+.activity-copy strong{font-size:12px}
+.activity-copy small{font-size:11px}
+.activity-status{font-size:10px;padding:5px 9px}
+.panel-footer-link{font-size:12px}
+.audit-copy strong{font-size:12px}
+.audit-copy small{font-size:11px}
+.audit-action{font-size:10px}
+.dashboard-empty strong{font-size:12px}
+.dashboard-empty span{font-size:11px}
+.admin-footer{font-size:11px}
+.page-head h1{font-size:30px}
+.page-head p{font-size:14px}
+.table-wrap th{font-size:13px}
+.table-wrap td{font-size:14px}
+.field label{font-size:14px}
+.field input,.field textarea,.filters input,.filters select{font-size:14px;min-height:42px}
+.btn{font-size:13px;padding:9px 14px}
+.tabs a{font-size:13px;padding:10px 14px}
+.detail-grid span{font-size:12px}
+.detail-grid strong{font-size:14px}
+.section-head h2{font-size:20px}
+.panel{font-size:14px}
+.alert{font-size:14px}
+@media(max-width:560px){
+ .dashboard-heading h1{font-size:24px}
+ .dashboard-heading p{font-size:13px}
+ .dashboard-stat>strong{font-size:26px}
+ .dashboard-stat>small{font-size:10px}
+ .sidebar-nav a{font-size:12px}
+ .admin-content.container{font-size:14px}
+}
