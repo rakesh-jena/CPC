@@ -64,15 +64,23 @@
                 </div>
                 @if ($career->count())
                     <div class="timeline">
-                        @foreach ($career as $item)
+                        @foreach ($careerPeriods as $appointments)
+                            @php($period = $appointments->first())
                             <article class="timeline-item"><span class="timeline-dot"></span>
-                                <div class="timeline-date">{{ $item->start_year ?: 'Year n/a' }} —
-                                    {{ $item->end_year ?: 'Present / n.a.' }}</div>
-                                <h3>{{ $item->position ?: 'Position not specified' }}</h3>
-                                <p>{{ $item->department ?: 'Department not specified' }}</p>
-                                @if ($item->province)
-                                    <span class="timeline-location">{{ $item->province }}</span>
-                                @endif
+                                <div class="timeline-date">
+                                    {{ $period->start_year ?: 'Year n/a' }} —
+                                    {{ $period->end_year ?: 'Present / n.a.' }}
+                                </div>
+
+                                @foreach ($appointments as $item)
+                                    <div class="timeline-appointment">
+                                        <h3>{{ $item->position ?: 'Position not specified' }}</h3>
+                                        <p>{{ $item->department ?: 'Department not specified' }}</p>
+                                        @if ($item->province)
+                                            <span class="timeline-location">{{ $item->province }}</span>
+                                        @endif
+                                    </div>
+                                @endforeach
                             </article>
                         @endforeach
                     </div>
