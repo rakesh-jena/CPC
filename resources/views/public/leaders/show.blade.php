@@ -13,7 +13,9 @@
                 <div>
                     <h1 class="profile-name">
                         {{ $profile->english_name ?: $profile->chinese_name ?: 'Name unavailable' }}
+
                         @if ($profile->english_name && $profile->chinese_name)
+                            <span class="profile-separator">|</span>
                             <span class="profile-chinese">{{ $profile->chinese_name }}</span>
                         @endif
                     </h1>
@@ -82,7 +84,6 @@
                 <div class="block-heading">
                     <div><span class="eyebrow">03 / EDUCATION</span>
                         <h2>Education & training</h2>
-                        <p>Institutions, qualifications and training records available in the database.</p>
                     </div>
                 </div>
                 @if ($education->count())
@@ -115,7 +116,6 @@
                         <div class="block-heading">
                             <div>
                                 <span class="eyebrow">NETWORK INDICATORS</span>
-                                <h2>Professional network indicators</h2>
                                 <p>
                                     Additional network-related information recorded
                                     in the research dataset.
@@ -174,14 +174,8 @@
             <section class="profile-block analysis-block" id="analysis">
                 <div class="block-heading">
                     <div><span class="eyebrow">05 / ANALYTICAL DATA</span>
-                        <h2>Research indicators</h2>
                         <p>These fields are analytical or inferred, not direct biographical facts.</p>
                     </div>
-                </div>
-                <div class="notice"><strong>Interpret with caution</strong>
-                    <p>Indicators in this section may be based on incomplete public information, coding decisions or
-                        analytical interpretation. They should not be treated as verified facts or definitive predictions.
-                    </p>
                 </div>
                 @if ($inferred)
                     <div class="data-grid">

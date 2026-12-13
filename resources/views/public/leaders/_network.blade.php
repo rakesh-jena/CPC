@@ -3,10 +3,8 @@
     <div class="network-header">
         <div>
             <span class="eyebrow">LEADERSHIP NETWORK</span>
-            <h2>Connections & relationships</h2>
             <p>
-                Direct relationships identified in the research dataset.
-                Thicker lines represent stronger relationship scores.
+                Political network of leader based on shared work and educational history.
             </p>
         </div>
 
@@ -64,13 +62,6 @@
         </div>
 
         <aside class="network-details">
-
-            <h3>Connection details</h3>
-
-            <p class="network-help" id="network-help">
-                Select a connected leader or relationship line.
-            </p>
-
             <div id="network-detail-content">
 
                 <div class="network-detail-name">
@@ -602,15 +593,6 @@
                 '<div class="network-detail-score">' +
                 Number(d.score).toLocaleString() +
                 '</div>' +
-
-                '<div class="small text-muted">' +
-                'Original score supplied in the relationship dataset' +
-                '</div>' +
-
-                addDetailBlock(
-                    'Relationship types',
-                    d.relationshipTypes
-                ) +
 
                 addDetailBlock(
                     'Total evidence records',
