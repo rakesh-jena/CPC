@@ -19,33 +19,12 @@ class LeaderController extends Controller
 
         if ($request->filled('q')) {
             $term = trim($request->input('q'));
-            $query->where(function ($q) use ($term) {
-                $like = '%' . str_replace(['%', '_'], ['\\%', '\\_'], $term) . '%';
+            $like = '%' . str_replace(['%', '_'], ['\\\\%', '\\\\_'], $term) . '%';
+
+            $query->where(function ($q) use ($like) {
                 $q->where('english_name', 'ILIKE', $like)
                     ->orWhere('chinese_name', 'ILIKE', $like)
-                    ->orWhere('leader_id', 'ILIKE', $like)
-                    ->orWhere('current_position', 'ILIKE', $like)
-                    ->orWhere('rank', 'ILIKE', $like)
-                    ->orWhere('province_of_employment', 'ILIKE', $like)
-                    ->orWhere('birth_province', 'ILIKE', $like)
-                    ->orWhereExists(function ($career) use ($like) {
-                        $career->select(DB::raw(1))->from('career_history as ch')
-                            ->whereColumn('ch.leader_id', 'leaders.leader_id')
-                            ->where(function ($c) use ($like) {
-                                $c->where('ch.position', 'ILIKE', $like)
-                                  ->orWhere('ch.department', 'ILIKE', $like)
-                                  ->orWhere('ch.province', 'ILIKE', $like);
-                            });
-                    })
-                    ->orWhereExists(function ($education) use ($like) {
-                        $education->select(DB::raw(1))->from('education_training as et')
-                            ->whereColumn('et.leader_id', 'leaders.leader_id')
-                            ->where(function ($e) use ($like) {
-                                $e->where('et.institution', 'ILIKE', $like)
-                                  ->orWhere('et.degree', 'ILIKE', $like)
-                                  ->orWhere('et.major', 'ILIKE', $like);
-                            });
-                    });
+                    ->orWhere('province_of_employment', 'ILIKE', $like);
             });
         }
 
@@ -53,7 +32,6 @@ class LeaderController extends Controller
             'rank' => 'rank',
             'position' => 'current_position',
             'posting' => 'province_of_employment',
-            'birth' => 'birth_province',
             'gender' => 'gender',
         ] as $input => $column) {
             if ($request->filled($input)) {
@@ -76,11 +54,46 @@ class LeaderController extends Controller
             'ranks' => DB::table('leaders')->whereNotNull('rank')->where('rank', '<>', '')->distinct()->orderBy('rank')->pluck('rank'),
             'positions' => DB::table('leaders')->whereNotNull('current_position')->where('current_position', '<>', '')->distinct()->orderBy('current_position')->pluck('current_position'),
             'postingProvinces' => DB::table('leaders')->whereNotNull('province_of_employment')->where('province_of_employment', '<>', '')->distinct()->orderBy('province_of_employment')->pluck('province_of_employment'),
-            'birthProvinces' => DB::table('leaders')->whereNotNull('birth_province')->where('birth_province', '<>', '')->distinct()->orderBy('birth_province')->pluck('birth_province'),
             'genders' => DB::table('leaders')->whereNotNull('gender')->where('gender', '<>', '')->distinct()->orderBy('gender')->pluck('gender'),
         ];
 
         return view('public.leaders.index', compact('leaders', 'filters'));
+    }
+
+
+    public function provinces(Request $request)
+    {
+        $provinces = DB::table('leaders')
+            ->whereNotNull('province_of_employment')
+            ->where('province_of_employment', '<>', '')
+            ->select('province_of_employment')
+            ->distinct()
+            ->orderBy('province_of_employment')
+            ->pluck('province_of_employment');
+
+        $query = DB::table('leaders')->select(
+            'leader_id', 'english_name', 'chinese_name', 'current_position',
+            'rank', 'province_of_employment', 'status'
+        );
+
+        if ($request->filled('province')) {
+            $query->where('province_of_employment', $request->input('province'));
+        }
+
+        if ($request->filled('q')) {
+            $term = trim($request->input('q'));
+            $like = '%' . str_replace(['%', '_'], ['\\\\%', '\\\\_'], $term) . '%';
+            $query->where(function ($q) use ($like) {
+                $q->where('english_name', 'ILIKE', $like)
+                    ->orWhere('chinese_name', 'ILIKE', $like)
+                    ->orWhere('province_of_employment', 'ILIKE', $like);
+            });
+        }
+
+        $leaders = $query->orderByRaw('english_name ASC NULLS LAST')
+            ->paginate(20)->withQueryString();
+
+        return view('public.leaders.provinces', compact('leaders', 'provinces'));
     }
 
     public function show(Request $request, $leader)
