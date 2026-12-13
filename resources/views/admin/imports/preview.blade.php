@@ -3,6 +3,20 @@
 @section('content')
 <div class="page-head"><div><h1>Import Preview</h1><p>{{ $job['dataset'] }} · {{ count($mappedRows) }} rows</p></div><a class="btn" href="{{ route('admin.imports.map',$token) }}">Edit Mapping</a></div>
 <div class="stats-row"><div class="stat"><small>Rows</small><strong>{{ number_format(count($mappedRows)) }}</strong></div><div class="stat"><small>Validation errors</small><strong class="{{ count($validationErrors) ? 'bad' : 'good' }}">{{ count($validationErrors) }}</strong></div><div class="stat"><small>Duplicates in file</small><strong class="{{ count($duplicates) ? 'bad' : 'good' }}">{{ count($duplicates) }}</strong></div><div class="stat"><small>Existing records with changes</small><strong>{{ count($diffs) }}</strong></div></div>
+@if($schemaWarnings)
+<div class="alert error">
+    <strong>Database columns missing — import blocked</strong>
+    <p>The CSV fields below are mapped, but the destination MySQL table does not contain matching columns. Add these columns manually, then upload the CSV again.</p>
+    <ul>@foreach($schemaWarnings as $warning)<li>{{ $warning }}</li>@endforeach</ul>
+</div>
+@endif
+@if($unmappedHeaders)
+<div class="alert warning">
+    <strong>CSV columns not mapped</strong>
+    <p>These source columns will not be imported unless you map them. If they represent new data, add the corresponding destination field to the import mapping and database first.</p>
+    <ul>@foreach($unmappedHeaders as $header)<li><code>{{ $header }}</code></li>@endforeach</ul>
+</div>
+@endif
 @if($validationErrors)<div class="alert error"><strong>Import blocked.</strong><ul>@foreach(array_slice($validationErrors,0,100) as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
 @if($duplicates)<div class="alert warning"><strong>Duplicate rows detected.</strong><ul>@foreach(array_slice($duplicates,0,50) as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
 @if($job['dataset']==='biodata')
@@ -13,7 +27,7 @@
 <div class="panel approve-panel"><h2>Approve import</h2><p>Production data will be changed only after you click the approval button. The operation is transactional.</p>
 <form method="post" action="{{ route('admin.imports.commit',$token) }}" onsubmit="return confirm('Approve this import? Production data will be changed.')">@csrf
 @if(in_array($job['dataset'],['career','education','inferred_data','political_networks']))<label class="check"><input type="checkbox" name="replace_related" value="1"> Replace existing related records for the leader IDs in this file <span>Use this when the CSV is a complete replacement, not an incremental update.</span></label>@endif
-<button class="btn primary" type="submit" {{ count($validationErrors) ? 'disabled' : '' }}>Approve &amp; Import</button>
+<button class="btn primary" type="submit" {{ (count($validationErrors) || count($schemaWarnings) || count($duplicates)) ? 'disabled' : '' }}>Approve &amp; Import</button>
 <a class="btn danger" href="{{ route('admin.imports.cancel',$token) }}" onclick="event.preventDefault();document.getElementById('cancel-import').submit();">Cancel</a></form>
 <form id="cancel-import" method="post" action="{{ route('admin.imports.cancel',$token) }}" class="hidden">@csrf @method('DELETE')</form></div>
 @endsection
