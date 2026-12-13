@@ -43,7 +43,7 @@
                     <div><h2>Personal background</h2></div>
                 </div>
                 <div class="data-grid">
-                    @foreach (['English name' => 'english_name', 'Chinese name' => 'chinese_name', 'Leader ID' => 'leader_id', 'Gender' => 'gender', 'Date of birth' => 'dob', 'Age' => 'age', 'Birth location' => 'birth_location', 'Birth province' => 'birth_province', 'Ancestral home' => 'ancestral_home', 'Ethnicity' => 'ethnicity', 'CPC membership year' => 'cpc_membership_year', 'Status' => 'status', 'Current position' => 'current_position', 'Concurrent position 1' => 'concurrent_position_1', 'Concurrent position 2' => 'concurrent_position_2', 'Concurrent position 3' => 'concurrent_position_3', 'Rank' => 'rank', 'Province of employment' => 'province_of_employment'] as $label => $field)
+                    @foreach (['English name' => 'english_name', 'Chinese name' => 'chinese_name', 'Gender' => 'gender', 'Date of birth' => 'dob', 'Age' => 'age', 'Birth location' => 'birth_location', 'Birth province' => 'birth_province', 'Ancestral home' => 'ancestral_home', 'Ethnicity' => 'ethnicity', 'CPC membership year' => 'cpc_membership_year', 'Status' => 'status', 'Current position' => 'current_position', 'Concurrent position 1' => 'concurrent_position_1', 'Concurrent position 2' => 'concurrent_position_2', 'Concurrent position 3' => 'concurrent_position_3', 'Rank' => 'rank', 'Province of employment' => 'province_of_employment'] as $label => $field)
                         @if (!empty($profile->$field))
                             <div class="data-cell"><span>{{ $label }}</span><strong>{{ $profile->$field }}</strong>
                             </div>

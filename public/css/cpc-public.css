@@ -1086,14 +1086,14 @@ p {
 
 .education-item {
    display: grid;
-   grid-template-columns: 85px 1fr;
+   grid-template-columns: 115px 1fr;
    gap: 15px;
    padding: 18px;
    background: #f7f8f9
 }
 
 .education-years {
-   font: 600 13px var(--serif);
+   font: 600 18px var(--serif);
    color: #a17d42
 }
 
