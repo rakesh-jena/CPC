@@ -3030,3 +3030,184 @@ body {
 .profile-chinese {
     font-weight: 400;
 }
+
+/* =========================================================
+   ACCESSIBILITY: SITE-WIDE TYPOGRAPHY & PROFILE READABILITY
+   ========================================================= */
+
+/* Keep supporting text comfortably readable across the site. */
+body {
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+p,
+li {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.eyebrow,
+.feature-kicker {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .09em;
+}
+
+small,
+.small,
+.text-muted {
+    font-size: 13px;
+}
+
+/* Profile information cards and analytical data. */
+.profile-block .data-cell {
+    padding: 17px 18px;
+}
+
+.profile-block .data-cell > span,
+.profile-block .data-cell > label {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.profile-block .data-cell > strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.analysis-block .data-cell > span {
+    font-size: 14px;
+}
+
+.analysis-block .data-cell > strong {
+    font-size: 18px;
+}
+
+/* Career summary figures, including Total appointments. */
+.block-metrics strong {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.block-metrics span {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+/* Improve the size of section descriptions and timeline details. */
+.profile-block .block-heading p,
+.timeline-date,
+.timeline-item p,
+.education-item p,
+.education-item small {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.timeline-item h3,
+.education-item h3 {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+/* Network panel: readable score heading and evidence details. */
+.network-detail-label {
+    font-size: 15px !important;
+    line-height: 1.4;
+    font-weight: 800;
+    color: #344054;
+    letter-spacing: .07em;
+}
+
+.network-detail-score {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.network-detail-block > strong {
+    font-size: 15px !important;
+    line-height: 1.45;
+    font-weight: 800;
+}
+
+.network-detail-block > p {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+}
+
+.evidence-details-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.evidence-details-text.is-expanded {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+}
+
+.evidence-read-more {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #173b61;
+    font: 700 14px/1.4 var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.evidence-read-more:hover {
+    color: #a17d37;
+}
+
+/* Buttons, filters and navigation should remain easy to read. */
+button,
+input,
+select,
+textarea {
+    font-size: 15px;
+}
+
+@media (max-width: 700px) {
+    body {
+        font-size: 16px;
+    }
+
+    .profile-block .data-cell > span,
+    .profile-block .data-cell > label {
+        font-size: 13px;
+    }
+
+    .profile-block .data-cell > strong,
+    .analysis-block .data-cell > strong {
+        font-size: 16px;
+    }
+
+    .network-detail-label {
+        font-size: 14px !important;
+    }
+
+    .network-detail-block > strong {
+        font-size: 14px !important;
+    }
+
+    .network-detail-block > p {
+        font-size: 14px !important;
+    }
+}
