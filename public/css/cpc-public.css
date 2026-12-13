@@ -3211,3 +3211,41 @@ textarea {
         font-size: 14px !important;
     }
 }
+
+
+/* Final pass: lift legacy small text rules that use more specific selectors. */
+.leader-main p,
+.pagination-summary,
+.page-jump,
+.directory-sidebar .filter-field,
+.directory-sidebar .filter-heading a,
+.directory-search input,
+.directory-search button,
+.profile-tabs a,
+.network-filter label,
+.network-filter select,
+.network-actions button {
+    font-size: 14px;
+}
+
+.leader-main p {
+    line-height: 1.6;
+}
+
+.profile-tabs a {
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .leader-main p,
+    .pagination-summary,
+    .page-jump,
+    .directory-sidebar .filter-field,
+    .directory-search input,
+    .directory-search button,
+    .profile-tabs a,
+    .network-filter label,
+    .network-actions button {
+        font-size: 13px;
+    }
+}
