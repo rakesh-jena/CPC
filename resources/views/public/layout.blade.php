@@ -23,6 +23,9 @@
         </a>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
         <nav class="main-nav" data-nav>
+            <a href="{{ route('public.home') }}">Overview</a>
+            <a href="{{ route('public.leaders.index') }}">All leadership</a>
+            <a href="{{ route('public.leaders.provinces') }}">Browse provinces</a>
             <a class="nav-cta" href="{{ route('public.leaders.index') }}">Access Database <span aria-hidden="true">→</span></a>
         </nav>
     </div>
@@ -33,7 +36,7 @@
 <footer class="site-footer">
     <div class="container footer-inner">
         <div><a class="brand brand-footer" href="{{ route('public.home') }}"><span class="brand-mark">CPC</span><span class="brand-copy"><strong>LEADERSHIP</strong><small>RESEARCH DATABASE</small></span></a><p>A research database produced by Organisation for Research on China and Asia (ORCA) and ORCA Consultancy.</p></div>
-        <div class="footer-links"><a href="{{ route('public.leaders.index') }}">Access database</a><a href="{{ route('public.home') }}#methodology">About the database</a></div>
+        <div class="footer-links"><a href="{{ route('public.leaders.index') }}">All leadership</a><a href="{{ route('public.leaders.provinces') }}">Browse provinces</a><a href="{{ route('public.home') }}#methodology">About the database</a></div>
         <small class="copyright">© {{ date('Y') }} ORCA and ORCA Consultancy</small>
     </div>
 </footer>
