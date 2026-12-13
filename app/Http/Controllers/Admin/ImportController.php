@@ -115,15 +115,19 @@ class ImportController extends Controller
     {
         $job = session('cpc_import.' . $token);
         abort_unless($job, 404);
-        $fields = $this->fields[$job['dataset']];
-        $rules = [];
-        foreach ($fields as $field) {
-            $rules['mapping.' . $field] = 'nullable|integer|min:0|max:' . max(0, count($job['headers']) - 1);
+        // The mapping form submits by POST. The preview page itself must also
+        // be reachable by GET so failed approvals can safely return to it.
+        if ($request->isMethod('post')) {
+            $fields = $this->fields[$job['dataset']];
+            $rules = [];
+            foreach ($fields as $field) {
+                $rules['mapping.' . $field] = 'nullable|integer|min:0|max:' . max(0, count($job['headers']) - 1);
+            }
+            $request->validate($rules);
+            $job['mapping'] = $request->input('mapping', []);
+            DB::table('import_history')->where('id',$job['history_id'])->update(['status'=>'previewed','row_count'=>count($job['rows']),'updated_at'=>now()]);
+            session()->put('cpc_import.' . $token, $job);
         }
-        $request->validate($rules);
-        $job['mapping'] = $request->input('mapping', []);
-        DB::table('import_history')->where('id',$job['history_id'])->update(['status'=>'previewed','row_count'=>count($job['rows']),'updated_at'=>now()]);
-        session()->put('cpc_import.' . $token, $job);
 
         [$mappedRows, $validationErrors, $duplicates, $diffs] = $this->prepare($job);
         return view('admin.imports.preview', compact('token','job','mappedRows','validationErrors','duplicates','diffs'));
