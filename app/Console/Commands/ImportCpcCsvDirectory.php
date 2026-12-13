@@ -151,7 +151,36 @@ class ImportCpcCsvDirectory extends Command
             return 0;
         }
 
+        // Validate related records after reading every selected file. This allows
+        // a new leader in the Biodata folder to be referenced by the other CSVs
+        // during the same --commit run.
+        $incomingLeaderIds = [];
+        foreach ($files as $file) {
+            if ($file['dataset'] === 'biodata') {
+                foreach ($file['rows'] as $row) {
+                    $incomingLeaderIds[(string) $row['leader_id']] = true;
+                }
+            }
+        }
+
+        foreach ($files as $file) {
+            if ($file['dataset'] === 'biodata') {
+                continue;
+            }
+            foreach ($file['rows'] as $index => $row) {
+                $leaderId = (string) $row['leader_id'];
+                if (!isset($incomingLeaderIds[$leaderId]) &&
+                    !DB::table('leaders')->where('leader_id', $leaderId)->exists()) {
+                    $problems[] = basename($file['path']) . ': data row ' . ($index + 2) .
+                        ' references unknown leader_id ' . $leaderId . '.';
+                }
+            }
+        }
+
         if ($problems) {
+            foreach ($problems as $problem) {
+                $this->error($problem);
+            }
             $this->error('Validation failed. No database changes were made.');
             return 1;
         }
@@ -273,10 +302,6 @@ class ImportCpcCsvDirectory extends Command
                     if ($row[$field] !== null) {
                         $row[$field] = (int) $row[$field];
                     }
-                }
-
-                if ($dataset !== 'biodata' && !DB::table('leaders')->where('leader_id', $row['leader_id'])->exists()) {
-                    throw new RuntimeException("Line {$line}: leader_id {$row['leader_id']} does not exist in leaders.");
                 }
 
                 $key = [];
