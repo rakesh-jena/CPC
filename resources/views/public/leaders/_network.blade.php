@@ -11,11 +11,12 @@
         </div>
 
         <div class="network-stat">
-            <strong>{{ number_format($networkConnectionCount) }}</strong>
+            <strong>{{ $networkAvailable ? number_format($networkConnectionCount) : '—' }}</strong>
             <span>Direct connections</span>
         </div>
     </div>
 
+    @if ($networkAvailable)
     <div class="network-toolbar">
 
         <form method="GET" action="{{ route('public.leaders.show', ['leader' => $profile->leader_id]) }}"
@@ -47,10 +48,20 @@
 
     </div>
 
+@endif
+
     <div class="network-layout">
 
         <div id="cpc-leader-network" role="img"
-            aria-label="Interactive network graph showing this leader's direct relationships"></div>
+            aria-label="Interactive network graph showing this leader's direct relationships">
+            @unless ($networkAvailable)
+                <div class="network-unavailable-message">
+                    <span class="eyebrow">NETWORK VISUALISATION</span>
+                    <h3>Feature currently under development</h3>
+                    <p>Feature is currently under development for this particular leader.</p>
+                </div>
+            @endunless
+        </div>
 
         <aside class="network-details">
 
@@ -63,17 +74,17 @@
             <div id="network-detail-content">
 
                 <div class="network-detail-name">
-                    {{ $profile->english_name ?: $profile->leader_id }}
+                    {{ $networkAvailable ? ($profile->english_name ?: $profile->leader_id) : '—' }}
                 </div>
 
                 <div class="network-detail-position">
-                    {{ $profile->current_position ?: '' }}
+                    {{ $networkAvailable ? ($profile->current_position ?: '—') : '—' }}
                 </div>
 
                 <div class="network-detail-block">
                     <strong>Selected leader</strong>
                     <p>
-                        This is the centre of the current network view.
+                        {{ $networkAvailable ? "This is the centre of the current network view." : "—" }}
                     </p>
                 </div>
 
@@ -83,6 +94,7 @@
 
     </div>
 
+    @if ($networkAvailable)
     <div class="network-legend">
 
         <span>
@@ -101,6 +113,7 @@
         </span>
 
     </div>
+    @endif
 
 </div>
 
@@ -361,6 +374,10 @@
         const detailEl = document.getElementById('network-detail-content');
 
         if (!graphEl) {
+            return;
+        }
+
+        if (!@json($networkAvailable)) {
             return;
         }
 
@@ -685,3 +702,10 @@
 
     });
 </script>
+
+<style>
+.network-unavailable-message{min-height:580px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px;background:radial-gradient(circle at center,#fff 0,#f8fafc 78%)}
+.network-unavailable-message h3{font:600 27px/1.25 var(--serif);color:#17283e;margin:13px 0 8px}
+.network-unavailable-message p{font-size:15px;line-height:1.65;color:#697586;max-width:520px;margin:0}
+@media(max-width:600px){.network-unavailable-message{min-height:450px;padding:22px}.network-unavailable-message h3{font-size:22px}.network-unavailable-message p{font-size:13px}}
+</style>
