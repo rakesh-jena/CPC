@@ -217,3 +217,7 @@
  .profile-tabs a{min-height:52px;font-size:10px}
  .profile-block#biography .block-heading h2{font-size:32px}
 }
+
+/* Profile name override: keep the inline bilingual heading larger than legacy rules. */
+.profile-heading h1.profile-name{font:600 clamp(42px,5vw,62px)/1.08 var(--serif);letter-spacing:-1.8px;margin:0 0 12px}
+@media(max-width:520px){.profile-heading h1.profile-name{font-size:35px;letter-spacing:-1px}}
