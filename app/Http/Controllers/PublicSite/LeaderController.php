@@ -63,13 +63,15 @@ class LeaderController extends Controller
 
     public function provinces(Request $request)
     {
-        $provinces = DB::table('leaders')
+        $provinceCounts = DB::table('leaders')
             ->whereNotNull('province_of_employment')
             ->where('province_of_employment', '<>', '')
-            ->select('province_of_employment')
-            ->distinct()
+            ->select('province_of_employment', DB::raw('COUNT(*) as total'))
+            ->groupBy('province_of_employment')
             ->orderBy('province_of_employment')
-            ->pluck('province_of_employment');
+            ->get();
+
+        $provinces = $provinceCounts->pluck('province_of_employment');
 
         $query = DB::table('leaders')->select(
             'leader_id', 'english_name', 'chinese_name', 'current_position',
@@ -93,7 +95,7 @@ class LeaderController extends Controller
         $leaders = $query->orderByRaw('english_name ASC NULLS LAST')
             ->paginate(20)->withQueryString();
 
-        return view('public.leaders.provinces', compact('leaders', 'provinces'));
+        return view('public.leaders.provinces', compact('leaders', 'provinces', 'provinceCounts'));
     }
 
     public function show(Request $request, $leader)
