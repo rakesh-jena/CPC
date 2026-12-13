@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use App\Services\AuditService;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -130,7 +131,9 @@ class ImportController extends Controller
         }
 
         [$mappedRows, $validationErrors, $duplicates, $diffs] = $this->prepare($job);
-        return view('admin.imports.preview', compact('token','job','mappedRows','validationErrors','duplicates','diffs'));
+        $schemaWarnings = $this->schemaWarnings($job);
+        $unmappedHeaders = $this->unmappedHeaders($job);
+        return view('admin.imports.preview', compact('token','job','mappedRows','validationErrors','duplicates','diffs','schemaWarnings','unmappedHeaders'));
     }
 
     public function commit(Request $request, $token)
@@ -139,11 +142,12 @@ class ImportController extends Controller
         abort_unless($job, 404);
         $request->validate(['replace_related' => 'nullable|boolean']);
         [$mappedRows, $validationErrors, $duplicates] = $this->prepare($job, true);
+        $schemaWarnings = $this->schemaWarnings($job);
 
-        if ($validationErrors || $duplicates) {
-            DB::table('import_history')->where('id',$job['history_id'])->update(['status'=>'blocked','error_count'=>count($validationErrors),'duplicate_count'=>count($duplicates),'error_summary'=>substr(implode(' | ',array_merge($validationErrors,$duplicates)),0,5000),'updated_at'=>now()]);
+        if ($validationErrors || $duplicates || $schemaWarnings) {
+            DB::table('import_history')->where('id',$job['history_id'])->update(['status'=>'blocked','error_count'=>count($validationErrors),'duplicate_count'=>count($duplicates),'error_summary'=>substr(implode(' | ',array_merge($validationErrors,$duplicates,$schemaWarnings)),0,5000),'updated_at'=>now()]);
             return redirect()->route('admin.imports.preview', $token)
-                ->withErrors(['import' => 'Import blocked because validation errors or duplicate rows remain.']);
+                ->withErrors(['import' => 'Import blocked. Resolve the database schema warnings, validation errors, and duplicate rows shown in the preview.']);
         }
 
         $dataset = $job['dataset'];
@@ -212,6 +216,58 @@ class ImportController extends Controller
         $job = session()->pull('cpc_import.' . $token);
         if ($job) { DB::table('import_history')->where('id',$job['history_id'])->update(['status'=>'cancelled','updated_at'=>now()]); if (!empty($job['path'])) Storage::delete($job['path']); }
         return redirect()->route('admin.imports.create')->with('success', 'Import cancelled; production data was not changed.');
+    }
+
+    /**
+     * Check the actual destination table before approval. Only mapped CSV fields
+     * are checked, because unmapped source columns are intentionally ignored.
+     */
+    private function schemaWarnings($job)
+    {
+        $target = $this->datasets[$job['dataset']]['target'];
+
+        if (!Schema::hasTable($target)) {
+            return ["Target table '{$target}' does not exist in the database."];
+        }
+
+        $databaseColumns = Schema::getColumnListing($target);
+        $missingColumns = [];
+
+        foreach ($this->fields[$job['dataset']] as $field) {
+            $mappedIndex = $job['mapping'][$field] ?? null;
+            if ($mappedIndex !== null && $mappedIndex !== '' && !in_array($field, $databaseColumns, true)) {
+                $missingColumns[] = $field;
+            }
+        }
+
+        if (!$missingColumns) {
+            return [];
+        }
+
+        return ["Target table '{$target}' is missing these mapped database columns: " . implode(', ', $missingColumns)];
+    }
+
+    /**
+     * Return source CSV headers that have not been assigned to a destination
+     * field. These are informational and do not block import.
+     */
+    private function unmappedHeaders($job)
+    {
+        $usedIndexes = [];
+        foreach ($job['mapping'] as $index) {
+            if ($index !== null && $index !== '') {
+                $usedIndexes[] = (int) $index;
+            }
+        }
+
+        $unmapped = [];
+        foreach ($job['headers'] as $index => $header) {
+            if (!in_array($index, $usedIndexes, true)) {
+                $unmapped[] = $header;
+            }
+        }
+
+        return $unmapped;
     }
 
     private function readCsv($path, $limit)
