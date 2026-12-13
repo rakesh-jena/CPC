@@ -262,7 +262,9 @@ class ImportController extends Controller
 
         $unmapped = [];
         foreach ($job['headers'] as $index => $header) {
-            if (!in_array($index, $usedIndexes, true)) {
+            // Empty header cells (often caused by trailing delimiters) are
+            // not meaningful source columns and should not render as blank bullets.
+            if (trim((string) $header) !== '' && !in_array($index, $usedIndexes, true)) {
                 $unmapped[] = $header;
             }
         }
@@ -423,7 +425,14 @@ class ImportController extends Controller
     {
         if (!$row['leader_id']) return null;
         if ($dataset === 'career') return $row['leader_id'] . ':' . $row['seq'];
-        if ($dataset === 'education') return implode(':', [$row['leader_id'],$row['type'],$row['institution'],$row['start_year']]);
+
+        // Education/training can legitimately contain multiple records for
+        // the same leader, institution and year (different degrees, majors,
+        // or training courses). Only flag a fully identical mapped row.
+        if ($dataset === 'education') {
+            return hash('sha256', json_encode($row));
+        }
+
         return $row['leader_id'];
     }
 
