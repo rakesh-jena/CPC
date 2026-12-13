@@ -60,7 +60,7 @@ class ImportCpcCsvDirectory extends Command
             'table' => 'career_history',
             'fields' => ['leader_id','seq','position','department','province','start_year','end_year'],
             'header_hash' => '91ede9c31cddc6979b19daa2980c33f1cea68eebcdaeb5b4b49a7eaf690e2351',
-            'key' => ['leader_id','seq'],
+            'key' => ['leader_id','seq','position','department','start_year','end_year'],
             'numeric' => ['seq','start_year','end_year'],
         ],
         'inferred-data' => [
@@ -321,69 +321,69 @@ class ImportCpcCsvDirectory extends Command
     }
 
     /**
-     * Career sequence numbers are ordering values, not reliable unique IDs.
-     * When a leader has two different appointments with the same sequence,
-     * shift that appointment and all subsequent appointments for that leader
-     * by one. Exact duplicate rows remain validation errors.
+     * A repeated sequence with the same dates represents concurrent appointments.
+     * Keep those sequence numbers together. If the same sequence is reused for a
+     * different period, shift the later appointment and subsequent entries.
      */
     private function resolveCareerSequenceConflicts(array &$rows, array $lineNumbers)
     {
         $seen = [];
 
         foreach ($rows as $index => $row) {
-            $key = (string) $row['leader_id'] . '|' . (string) $row['seq'];
+            $leaderId = (string) $row['leader_id'];
+            $sequence = (int) $row['seq'];
+            $key = $leaderId . '|' . $sequence;
 
             if (!isset($seen[$key])) {
-                $seen[$key] = $index;
+                $seen[$key] = [$index];
                 continue;
             }
 
-            $previousIndex = $seen[$key];
-            $previous = $rows[$previousIndex];
-            $current = $row;
-            unset($previous['seq'], $current['seq']);
-
-            if (serialize($previous) === serialize($current)) {
-                throw new RuntimeException(
-                    'Line ' . $lineNumbers[$index] .
-                    ': identical duplicate career record also found on line ' .
-                    $lineNumbers[$previousIndex] . ' (' . $key . ').'
-                );
+            $samePeriodIndex = null;
+            foreach ($seen[$key] as $previousIndex) {
+                $previous = $rows[$previousIndex];
+                if ($previous['start_year'] == $row['start_year'] &&
+                    $previous['end_year'] == $row['end_year']) {
+                    $samePeriodIndex = $previousIndex;
+                    break;
+                }
             }
 
-            $leaderId = (string) $row['leader_id'];
-            $conflictingSequence = (int) $row['seq'];
+            if ($samePeriodIndex !== null) {
+                if (serialize($rows[$samePeriodIndex]) === serialize($row)) {
+                    throw new RuntimeException(
+                        'Line ' . $lineNumbers[$index] .
+                        ': identical duplicate career record also found on line ' .
+                        $lineNumbers[$samePeriodIndex] . ' (' . $key . ').'
+                    );
+                }
 
-            // Move this appointment and all later appointments for this leader
-            // forward one position. This preserves the source chronology.
+                // Distinct appointments in the same period: preserve the shared sequence.
+                $seen[$key][] = $index;
+                continue;
+            }
+
+            // Same sequence, different period: move this appointment and later
+            // sequence values for this leader forward, preserving their order.
             for ($later = $index; $later < count($rows); $later++) {
-                if (
-                    (string) $rows[$later]['leader_id'] === $leaderId &&
+                if ((string) $rows[$later]['leader_id'] === $leaderId &&
                     $rows[$later]['seq'] !== null &&
-                    (int) $rows[$later]['seq'] >= $conflictingSequence
-                ) {
+                    (int) $rows[$later]['seq'] >= $sequence) {
                     $rows[$later]['seq'] = (int) $rows[$later]['seq'] + 1;
                 }
             }
 
             $this->warn(
                 'AUTO-RENUMBER ' . $leaderId . ': CSV line ' . $lineNumbers[$index] .
-                ' had sequence ' . $conflictingSequence . '; changed to ' .
-                ($conflictingSequence + 1) . ' and shifted subsequent career entries for this leader.'
+                ' reused sequence ' . $sequence . ' for a different period; changed to ' .
+                ($sequence + 1) . ' and shifted subsequent career entries.'
             );
 
-            // Rebuild keys through the current row after shifting, so later
-            // collisions are detected against the corrected sequence values.
+            // Rebuild sequence groups through the current row after the shift.
             $seen = [];
             for ($prior = 0; $prior <= $index; $prior++) {
                 $priorKey = (string) $rows[$prior]['leader_id'] . '|' . (string) $rows[$prior]['seq'];
-                if (isset($seen[$priorKey])) {
-                    throw new RuntimeException(
-                        'Sequence adjustment still leaves a collision at CSV line ' .
-                        $lineNumbers[$prior] . ' (' . $priorKey . ').'
-                    );
-                }
-                $seen[$priorKey] = $prior;
+                $seen[$priorKey][] = $prior;
             }
         }
     }
