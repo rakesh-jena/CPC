@@ -34,9 +34,9 @@ Route::prefix('admin')->middleware('web')->name('admin.')->group(function(){
 
         Route::get('/leaders/{leaderId}/career/create',[CareerController::class,'create'])->middleware('admin.role:super_admin,editor')->name('career.create');
         Route::post('/leaders/{leaderId}/career',[CareerController::class,'store'])->middleware('admin.role:super_admin,editor')->name('career.store');
-        Route::get('/leaders/{leaderId}/career/{seq}/edit',[CareerController::class,'edit'])->middleware('admin.role:super_admin,editor')->name('career.edit');
-        Route::put('/leaders/{leaderId}/career/{seq}',[CareerController::class,'update'])->middleware('admin.role:super_admin,editor')->name('career.update');
-        Route::delete('/leaders/{leaderId}/career/{seq}',[CareerController::class,'destroy'])->middleware('admin.role:super_admin,editor')->name('career.destroy');
+        Route::get('/leaders/{leaderId}/career/{id}/edit',[CareerController::class,'edit'])->middleware('admin.role:super_admin,editor')->name('career.edit');
+        Route::put('/leaders/{leaderId}/career/{id}',[CareerController::class,'update'])->middleware('admin.role:super_admin,editor')->name('career.update');
+        Route::delete('/leaders/{leaderId}/career/{id}',[CareerController::class,'destroy'])->middleware('admin.role:super_admin,editor')->name('career.destroy');
         Route::post('/leaders/{leaderId}/career/bulk-delete',[CareerController::class,'bulkDestroy'])->middleware('admin.role:super_admin,editor')->name('career.bulk-delete');
 
         Route::get('/leaders/{leaderId}/education/create',[EducationController::class,'create'])->middleware('admin.role:super_admin,editor')->name('education.create');
