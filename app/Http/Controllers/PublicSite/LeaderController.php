@@ -82,6 +82,19 @@ class LeaderController extends Controller
             $query->where('province_of_employment', $request->input('province'));
         }
 
+        foreach ([
+            'rank' => 'rank',
+            'position' => 'current_position',
+            'gender' => 'gender',
+        ] as $input => $column) {
+            if ($request->filled($input)) {
+                $query->where($column, $request->input($input));
+            }
+        }
+
+        if ($request->filled('age_min')) $query->where('age', '>=', (int) $request->input('age_min'));
+        if ($request->filled('age_max')) $query->where('age', '<=', (int) $request->input('age_max'));
+
         if ($request->filled('q')) {
             $term = trim($request->input('q'));
             $like = '%' . str_replace(['%', '_'], ['\\\\%', '\\\\_'], $term) . '%';
@@ -95,7 +108,13 @@ class LeaderController extends Controller
         $leaders = $query->orderByRaw('english_name ASC NULLS LAST')
             ->paginate(20)->withQueryString();
 
-        return view('public.leaders.provinces', compact('leaders', 'provinces', 'provinceCounts'));
+        $filters = [
+            'ranks' => DB::table('leaders')->whereNotNull('rank')->where('rank', '<>', '')->distinct()->orderBy('rank')->pluck('rank'),
+            'positions' => DB::table('leaders')->whereNotNull('current_position')->where('current_position', '<>', '')->distinct()->orderBy('current_position')->pluck('current_position'),
+            'genders' => DB::table('leaders')->whereNotNull('gender')->where('gender', '<>', '')->distinct()->orderBy('gender')->pluck('gender'),
+        ];
+
+        return view('public.leaders.provinces', compact('leaders', 'provinces', 'provinceCounts', 'filters'));
     }
 
     public function show(Request $request, $leader)
