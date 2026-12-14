@@ -20,11 +20,11 @@
             aria-label="Organisation for Research on China and Asia">
             <img class="orca-header-logo" src="{{ asset('images/ORCA Logo.png') }}"
                 alt="Organisation for Research on China and Asia (ORCA)">
+            <span class="header-attribution">Product of Organisation for Research on China and Asia (ORCA)<br>and ORCA Consultancy</span>
         </a>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
             data-nav-toggle><span></span><span></span><span></span></button>
         <nav class="main-nav" data-nav>
-            <a href="{{ route('public.home') }}">Overview</a>
             <a href="{{ route('public.leaders.index') }}">All leadership</a>
             <a href="{{ route('public.leaders.provinces') }}">Browse provinces</a>
             <a class="nav-cta" href="{{ route('public.leaders.index') }}">Access Database <span
