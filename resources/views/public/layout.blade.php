@@ -27,7 +27,7 @@
         <nav class="main-nav" data-nav>
             <a href="{{ route('public.leaders.index') }}">All leadership</a>
             <a href="{{ route('public.leaders.provinces') }}">Browse provinces</a>
-            <a class="nav-cta" href="{{ route('public.leaders.index') }}">Access Database <span
+            <a class="nav-cta" href="{{ route('public.leaders.provinces') }}">Access Database <span
                     aria-hidden="true">→</span></a>
         </nav>
     </div>
@@ -37,17 +37,6 @@
 
 <footer class="site-footer">
     <div class="container footer-inner">
-        <div><a class="brand brand-footer" href="{{ route('public.home') }}"
-                aria-label="Organisation for Research on China and Asia">
-                <img class="orca-footer-logo" src="{{ asset('images/ORCA Logo.png') }}"
-                    alt="Organisation for Research on China and Asia (ORCA)">
-            </a>
-            <p>A research database produced by Organisation for Research on China and Asia (ORCA) and ORCA Consultancy.
-            </p>
-        </div>
-        <div class="footer-links"><a href="{{ route('public.leaders.index') }}">All leadership</a><a
-                href="{{ route('public.leaders.provinces') }}">Browse provinces</a><a
-                href="{{ route('public.home') }}#methodology">About the database</a></div>
         <small class="copyright">© {{ date('Y') }} ORCA and ORCA Consultancy</small>
     </div>
 </footer>
