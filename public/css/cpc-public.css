@@ -3495,3 +3495,28 @@ textarea {
         margin-bottom: 20px;
     }
 }
+
+
+/* Compact search bar on the province directory. */
+.province-directory-section .directory-toolbar {
+    display: inline-block;
+    width: min(100%, 440px);
+    padding: 10px;
+    margin: 0 0 18px;
+}
+.province-directory-section .toolbar-top {
+    display: block;
+}
+.province-directory-section .directory-search {
+    width: 100%;
+    max-width: none;
+}
+.province-directory-section .directory-search input {
+    min-width: 0;
+    padding: 9px 11px;
+    font-size: 13px;
+}
+.province-directory-section .directory-search button {
+    padding: 9px 14px;
+    font-size: 12px;
+}
