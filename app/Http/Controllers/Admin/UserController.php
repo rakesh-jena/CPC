@@ -18,7 +18,7 @@ class UserController extends Controller {
         $sorts=['name_asc'=>['name','asc'],'name_desc'=>['name','desc'],'email'=>['email','asc'],'role'=>['role','asc'],'newest'=>['created_at','desc'],'oldest'=>['created_at','asc']];
         $order=$sorts[$sort]??$sorts['name_asc'];
         $users=$query->orderBy($order[0],$order[1])->paginate(25)->withQueryString();
-        return view('admin.users.index',compact('users','term','role','active'));
+        return view('admin.users.index',compact('users','term','role','active','sort'));
     }
     public function create(){ return view('admin.users.form',['user'=>null,'roles'=>$this->roles]); }
     public function store(Request $r){
