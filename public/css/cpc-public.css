@@ -3348,3 +3348,41 @@ textarea {
         font-size: 12px;
     }
 }
+
+
+/* Refined status treatment: restrained rectangular label, not a pill. */
+.profile-heading .profile-tags .profile-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 0;
+    padding: 7px 13px 7px 11px;
+    border: 0;
+    border-left: 3px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+.profile-heading .profile-tags .profile-status.status-active {
+    color: #8ff0b2;
+    background: rgba(35, 160, 91, .17);
+}
+.profile-heading .profile-tags .profile-status.status-inactive {
+    color: #ffe08a;
+    background: rgba(224, 174, 35, .17);
+}
+.profile-heading .profile-tags .profile-status.status-other {
+    color: #ff9da3;
+    background: rgba(220, 55, 68, .17);
+}
+@media(max-width:520px) {
+    .profile-heading .profile-tags .profile-status {
+        padding: 7px 10px 7px 9px;
+        font-size: 11px;
+        letter-spacing: .8px;
+    }
+}
