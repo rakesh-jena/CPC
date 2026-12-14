@@ -316,7 +316,7 @@ class ImportCpcCsvDirectory extends Command
                     $membership = strtolower((string) $row['central_committee_member']);
                     if ($row['central_committee_member'] !== null && !in_array($membership, ['yes', 'no'], true)) {
                         throw new RuntimeException(
-                            "Line {$line}: central_committee_member must be Yes or No; found '{$row['central_committee_member]}'."
+                            "Line {$line}: central_committee_member must be Yes or No; found '" . $row['central_committee_member'] . "'."
                         );
                     }
                     $row['central_committee_member'] = $row['central_committee_member'] === null
