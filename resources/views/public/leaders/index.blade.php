@@ -13,11 +13,6 @@
 
 <section class="directory-section">
     <div class="container">
-        <div class="directory-switcher">
-            <a class="directory-switch active" href="{{ route('public.leaders.index') }}">All leadership</a>
-            <a class="directory-switch" href="{{ route('public.leaders.provinces') }}">Browse by province <span>→</span></a>
-        </div>
-
         <div class="directory-toolbar all-leaders-toolbar">
             <div class="toolbar-top">
                 <div class="result-count"><strong>{{ number_format($leaders->total()) }}</strong> matching profiles <span class="result-range">· Showing {{ $leaders->firstItem() ?? 0 }}–{{ $leaders->lastItem() ?? 0 }}</span></div>
