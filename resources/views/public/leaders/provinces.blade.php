@@ -3,6 +3,9 @@
 @section('meta_description', 'Browse CPC leadership profiles by their current province of employment.')
 
 @section('content')
+@php
+    $fullyUpdatedProvinces = ['Henan', 'Hunan', 'Hainan', 'Guizhou', 'Jiangsu', 'Zhejiang', 'Tibet'];
+@endphp
 <section class="page-hero compact-hero directory-hero">
     <div class="container">
         <div class="eyebrow light"><span class="eyebrow-line"></span> RESEARCH DATABASE / PROVINCIAL DIRECTORY</div>
@@ -13,12 +16,25 @@
 
 <section class="directory-section province-directory-section">
     <div class="container">
+        <style>
+            .province-grid .province-card.province-card-complete,
+            .province-grid .province-card.province-card-complete.selected {
+                background: #e8f5ec;
+                border-color: #2f9957;
+                color: #176b36;
+            }
+            .province-grid .province-card.province-card-complete:hover {
+                background: #d8efdf;
+                border-color: #237b43;
+                color: #125b2d;
+            }
+        </style>
         <div class="province-grid" aria-label="Select a current province of employment">
             <a class="province-card {{ request()->filled('province') ? '' : 'selected' }}" href="{{ route('public.leaders.provinces', request()->except(['province','page'])) }}">
                 <span class="province-card-name">All provinces</span>
             </a>
             @foreach($provinceCounts as $item)
-                <a class="province-card {{ request('province') === $item->province_of_employment ? 'selected' : '' }}" href="{{ route('public.leaders.provinces', array_merge(request()->except('page'), ['province' => $item->province_of_employment])) }}">
+                <a class="province-card {{ request('province') === $item->province_of_employment ? 'selected' : '' }} {{ in_array($item->province_of_employment, $fullyUpdatedProvinces, true) ? 'province-card-complete' : '' }}" href="{{ route('public.leaders.provinces', array_merge(request()->except('page'), ['province' => $item->province_of_employment])) }}" @if(in_array($item->province_of_employment, $fullyUpdatedProvinces, true)) title="Full updates available" aria-label="{{ $item->province_of_employment }} — full updates available" @endif>
                     <span class="province-card-name">{{ $item->province_of_employment }}</span>
                 </a>
             @endforeach
