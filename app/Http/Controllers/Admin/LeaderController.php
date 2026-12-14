@@ -45,7 +45,7 @@ class LeaderController extends Controller
         $genders = DB::table('leaders')->select('gender')->whereNotNull('gender')->distinct()->orderBy('gender')->pluck('gender');
         $provinces = DB::table('leaders')->select('province_of_employment')->whereNotNull('province_of_employment')->distinct()->orderBy('province_of_employment')->pluck('province_of_employment');
 
-        return view('admin.leaders.index', compact('leaders','q','status','gender','province','statuses','genders','provinces'));
+        return view('admin.leaders.index', compact('leaders','q','status','gender','province','statuses','genders','provinces','sort'));
     }
 
     public function create()
