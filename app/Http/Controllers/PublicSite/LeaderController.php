@@ -92,10 +92,6 @@ class LeaderController extends Controller
             }
         }
 
-        if ($request->input('province') === '-' && in_array($request->input('central_committee_member'), ['yes', 'no'], true)) {
-            $query->where('central_committee_member', $request->input('central_committee_member') === 'yes');
-        }
-
         if ($request->filled('age_min')) $query->where('age', '>=', (int) $request->input('age_min'));
         if ($request->filled('age_max')) $query->where('age', '<=', (int) $request->input('age_max'));
 
