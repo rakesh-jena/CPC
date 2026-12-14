@@ -529,13 +529,21 @@ p {
 .site-footer {
    background: #0b1728;
    color: #aeb8c5;
-   padding: 42px 0
+   padding: 18px 0
 }
 
 .footer-inner {
-   display: grid;
-   grid-template-columns: 1fr auto;
-   gap: 25px
+   display: flex;
+   justify-content: flex-end;
+   align-items: center
+}
+
+.footer-credit {
+   display: block;
+   color: #aeb8c5;
+   font-size: 11px;
+   text-align: right;
+   letter-spacing: .15px
 }
 
 .brand-footer .brand-copy strong {
