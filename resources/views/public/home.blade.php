@@ -9,7 +9,6 @@
         <div class="hero-copy">
             <h1>Decoding China's <em>National and Provincial Leaderships.</em></h1>
             <p class="hero-lede">Explore the biographies, career trajectories, education and professional networks of China's political leadership through a structured, searchable database.</p>
-            <a class="btn btn-access" href="{{ route('public.leaders.index') }}">Access Database <span aria-hidden="true">→</span></a>
         </div>
 
         <aside class="hero-impact" aria-label="Database impact">
@@ -40,38 +39,4 @@
     </div>
 </section>
 
-<section class="explore-section">
-    <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">START EXPLORING</span><h2>Follow the data.</h2></div><a class="text-link" href="{{ route('public.leaders.index') }}">View all leaders <span>→</span></a></div>
-        <div class="feature-grid">
-            <a class="feature-card feature-dark" href="{{ route('public.leaders.index') }}"><span class="feature-number">01</span><div><span class="feature-kicker">BIOGRAPHIES</span><h3>Leader directory</h3><p>Search profiles by name, rank, position, province and other biographical details.</p></div><span class="feature-arrow">↗</span></a>
-            <a class="feature-card" href="{{ route('public.leaders.index', ['sort' => 'rank']) }}"><span class="feature-number">02</span><div><span class="feature-kicker">CAREER PATHS</span><h3>Institutional experience</h3><p>Trace appointments across departments, provinces and levels of government.</p></div><span class="feature-arrow">↗</span></a>
-            <a class="feature-card" href="{{ route('public.leaders.index') }}"><span class="feature-number">03</span><div><span class="feature-kicker">EDUCATION</span><h3>Academic backgrounds</h3><p>Explore institutions, degrees, fields of study and training histories.</p></div><span class="feature-arrow">↗</span></a>
-        </div>
-    </div>
-</section>
-
-<section class="people-section">
-    <div class="container">
-        <div class="section-heading"><div><span class="eyebrow">IN THE DATABASE</span><h2>Explore leadership profiles.</h2></div><a class="text-link" href="{{ route('public.leaders.index') }}">Browse directory <span>→</span></a></div>
-        <div class="people-grid">
-            @foreach($featured as $person)
-                <a class="person-card" href="{{ route('public.leaders.show', $person->leader_id) }}">
-                    <span class="person-id">{{ $person->leader_id }}</span>
-                    <h3>{{ $person->english_name ?: $person->chinese_name }}</h3>
-                    @if($person->english_name && $person->chinese_name)<div class="person-chinese">{{ $person->chinese_name }}</div>@endif
-                    <p>{{ $person->current_position ?: 'Position not listed' }}</p>
-                    <div class="person-meta"><span>{{ $person->rank ?: 'Rank not listed' }}</span><span>{{ $person->province_of_employment ?: '—' }}</span></div>
-                </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<section class="method-section" id="methodology">
-    <div class="container method-grid">
-        <div><span class="eyebrow light">ABOUT THE PROJECT</span><h2>Context matters.<br><em>Evidence matters more.</em></h2></div>
-        <div class="method-copy"><p>CPC Leadership is designed as a structured research resource for examining China's political elite. It brings together biographical information, career appointments, education and selected professional-network indicators in one searchable interface.</p><p>Records may vary in completeness. Analytical or inferred indicators are separated from biographical records and should be read as research assessments, not established facts. Users should consult original sources and apply their own judgement.</p></div>
-    </div>
-</section>
 @endsection
