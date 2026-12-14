@@ -12,7 +12,7 @@
         </div>
 
         <aside class="hero-impact" aria-label="Database impact">
-            <div class="eyebrow light"><span class="eyebrow-line"></span> A RESEARCH DATABASE</div>
+            <div class="eyebrow light hero-impact-rule" aria-hidden="true"><span class="eyebrow-line"></span></div>
             <div class="impact-grid">
                 <div class="impact-item">
                     <strong>{{ number_format($stats['leaders']) }}</strong>
@@ -33,10 +33,7 @@
             </div>
         </aside>
     </div>
-    <div class="hero-bottom container">
-        <span>Product of Organisation for Research on China and Asia (ORCA) and ORCA Consultancy</span>
-        <span>PUBLIC RESEARCH DATABASE</span>
-    </div>
+
 </section>
 
 @endsection
