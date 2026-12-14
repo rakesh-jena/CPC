@@ -75,7 +75,7 @@ class LeaderController extends Controller
 
         $query = DB::table('leaders')->select(
             'leader_id', 'english_name', 'chinese_name', 'current_position',
-            'rank', 'province_of_employment', 'status'
+            'rank', 'province_of_employment', 'status', 'central_committee_member'
         );
 
         if ($request->filled('province')) {
@@ -90,6 +90,10 @@ class LeaderController extends Controller
             if ($request->filled($input)) {
                 $query->where($column, $request->input($input));
             }
+        }
+
+        if ($request->input('province') === '-' && in_array($request->input('central_committee_member'), ['yes', 'no'], true)) {
+            $query->where('central_committee_member', $request->input('central_committee_member') === 'yes');
         }
 
         if ($request->filled('age_min')) $query->where('age', '>=', (int) $request->input('age_min'));
