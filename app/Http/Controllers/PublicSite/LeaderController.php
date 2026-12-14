@@ -79,7 +79,14 @@ class LeaderController extends Controller
         );
 
         if ($request->filled('province')) {
-            $query->where('province_of_employment', $request->input('province'));
+            if ($request->input('province') === '-') {
+                // The special "Central Committee Member" province tile is a
+                // shortcut to every leader marked Yes/true, regardless of
+                // their actual province of employment.
+                $query->where('central_committee_member', true);
+            } else {
+                $query->where('province_of_employment', $request->input('province'));
+            }
         }
 
         foreach ([
