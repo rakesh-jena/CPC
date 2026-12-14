@@ -68,6 +68,15 @@
                     <label class="filter-field">Gender
                         <select name="gender"><option value="">All genders</option>@foreach($filters['genders'] as $v)<option value="{{ $v }}" @selected(request('gender')===$v)>{{ $v }}</option>@endforeach</select>
                     </label>
+                    @if(request('province') === '-')
+                    <label class="filter-field">Central Committee Member
+                        <select name="central_committee_member">
+                            <option value="">All leaders</option>
+                            <option value="yes" @selected(request('central_committee_member') === 'yes')>Yes</option>
+                            <option value="no" @selected(request('central_committee_member') === 'no')>No</option>
+                        </select>
+                    </label>
+                    @endif
                     <div class="filter-field"><span>Age range</span><div class="age-fields"><input type="number" min="0" max="120" name="age_min" value="{{ request('age_min') }}" placeholder="Min"><input type="number" min="0" max="120" name="age_max" value="{{ request('age_max') }}" placeholder="Max"></div></div>
                     <button class="btn btn-dark filter-submit" type="submit">Apply filters <span>→</span></button>
                 </form>
@@ -93,7 +102,12 @@
                                 @if($person->english_name && $person->chinese_name)<span class="leader-chinese">{{ $person->chinese_name }}</span>@endif
                             </div>
                             <p>{{ $person->current_position ?: 'Current position not listed' }}</p>
-                            <div class="leader-tags"><span class="rank-tag">{{ $person->rank ?: 'Rank not listed' }}</span></div>
+                            <div class="leader-tags">
+                                <span class="rank-tag">{{ $person->rank ?: 'Rank not listed' }}</span>
+                                @if(request('province') === '-')
+                                    <span class="rank-tag">Central Committee: {{ $person->central_committee_member === true || $person->central_committee_member === 1 || $person->central_committee_member === '1' ? 'Yes' : ($person->central_committee_member === false || $person->central_committee_member === 0 || $person->central_committee_member === '0' ? 'No' : 'Not listed') }}</span>
+                                @endif
+                            </div>
                         </div>
                         <div class="leader-province">{{ $person->province_of_employment ?: 'Province not listed' }}</div>
                         <span class="row-arrow" aria-hidden="true">↗</span>
