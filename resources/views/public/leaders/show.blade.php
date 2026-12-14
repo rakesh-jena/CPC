@@ -30,7 +30,6 @@
                                     : ($statusValue === 'inactive' ? 'status-inactive' : 'status-other');
                             @endphp
                             <span class="profile-status {{ $statusClass }}" role="status">
-                                <span class="status-indicator" aria-hidden="true"></span>
                                 {{ $profile->status }}
                             </span>
                         @endif
