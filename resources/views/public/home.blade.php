@@ -27,7 +27,7 @@
                     <span>Education records</span>
                 </div>
                 <div class="impact-item">
-                    <strong>{{ number_format($stats['provinces']) }}</strong>
+                    <strong>31</strong>
                     <span>Provinces represented</span>
                 </div>
             </div>
