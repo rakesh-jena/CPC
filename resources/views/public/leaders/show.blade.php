@@ -22,7 +22,18 @@
                     <p class="profile-current-position">{{ $profile->current_position ?: "Current position not listed" }}</p>
                     <div class="profile-tags">
                         @if ($profile->rank)<span class="profile-rank">{{ $profile->rank }}</span>@endif
-                        @if ($profile->status)<span class="profile-status">{{ $profile->status }}</span>@endif
+                        @if ($profile->status)
+                            @php
+                                $statusValue = strtolower(trim($profile->status));
+                                $statusClass = $statusValue === 'active'
+                                    ? 'status-active'
+                                    : ($statusValue === 'inactive' ? 'status-inactive' : 'status-other');
+                            @endphp
+                            <span class="profile-status {{ $statusClass }}" role="status">
+                                <span class="status-indicator" aria-hidden="true"></span>
+                                {{ $profile->status }}
+                            </span>
+                        @endif
                     </div>
                     @if ($profile->province_of_employment)
                         <div class="profile-province">{{ $profile->province_of_employment }}</div>
