@@ -21,14 +21,10 @@
         <div class="province-grid" aria-label="Select a current province of employment">
             <a class="province-card {{ request()->filled('province') ? '' : 'selected' }}" href="{{ route('public.leaders.provinces', request()->except(['province','page'])) }}">
                 <span class="province-card-name">All provinces</span>
-                <strong>{{ number_format($provinceCounts->sum('total')) }}</strong>
-                <small>All current postings</small>
             </a>
             @foreach($provinceCounts as $item)
                 <a class="province-card {{ request('province') === $item->province_of_employment ? 'selected' : '' }}" href="{{ route('public.leaders.provinces', array_merge(request()->except('page'), ['province' => $item->province_of_employment])) }}">
                     <span class="province-card-name">{{ $item->province_of_employment }}</span>
-                    <strong>{{ number_format($item->total) }}</strong>
-                    <small>{{ $item->total === 1 ? 'Leader' : 'Leaders' }}</small>
                 </a>
             @endforeach
         </div>
