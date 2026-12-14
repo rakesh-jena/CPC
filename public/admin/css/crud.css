@@ -96,3 +96,111 @@
  .sidebar-nav a{font-size:12px}
  .admin-content.container{font-size:14px}
 }
+
+
+/* Admin pagination — consistent Bootstrap paginator styling. */
+.admin-content .pagination {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 6px;
+   margin: 22px 0;
+   padding: 0;
+   list-style: none
+}
+
+.admin-content .pagination nav {
+   display: flex;
+   justify-content: center;
+   width: 100%
+}
+
+.admin-content .pagination nav > div,
+.admin-content .pagination > div {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-wrap: wrap;
+   gap: 6px
+}
+
+.admin-content .pagination ul,
+.admin-content ul.pagination {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-wrap: wrap;
+   gap: 6px;
+   margin: 0;
+   padding: 0;
+   list-style: none
+}
+
+.admin-content .pagination li {
+   margin: 0;
+   list-style: none
+}
+
+.admin-content .pagination a,
+.admin-content .pagination span,
+.admin-content .pagination .page-link {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 38px;
+   min-height: 38px;
+   padding: 7px 11px;
+   border: 1px solid #e1e6ef;
+   border-radius: 8px;
+   background: #fff;
+   color: #344054;
+   font-size: 13px;
+   font-weight: 600;
+   line-height: 1.2;
+   text-decoration: none;
+   box-shadow: none
+}
+
+.admin-content .pagination a:hover,
+.admin-content .pagination .page-link:hover {
+   border-color: #2854d8;
+   background: #f3f6ff;
+   color: #2148bd
+}
+
+.admin-content .pagination .active span,
+.admin-content .pagination .active .page-link,
+.admin-content .pagination span[aria-current="page"] {
+   border-color: #2854d8;
+   background: #2854d8;
+   color: #fff
+}
+
+.admin-content .pagination .disabled span,
+.admin-content .pagination .disabled .page-link {
+   background: #f8fafc;
+   color: #98a2b3;
+   cursor: not-allowed
+}
+
+.admin-content .pagination svg {
+   width: 15px;
+   height: 15px
+}
+
+.admin-content .pagination p {
+   margin: 0;
+   color: #667085;
+   font-size: 13px
+}
+
+@media(max-width:600px) {
+   .admin-content .pagination a,
+   .admin-content .pagination span,
+   .admin-content .pagination .page-link {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 6px 9px
+   }
+}
