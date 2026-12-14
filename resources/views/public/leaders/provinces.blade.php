@@ -13,11 +13,6 @@
 
 <section class="directory-section province-directory-section">
     <div class="container">
-        <div class="directory-switcher">
-            <a class="directory-switch" href="{{ route('public.leaders.index') }}">All leadership</a>
-            <a class="directory-switch active" href="{{ route('public.leaders.provinces') }}">Browse by province</a>
-        </div>
-
         <div class="province-grid" aria-label="Select a current province of employment">
             <a class="province-card {{ request()->filled('province') ? '' : 'selected' }}" href="{{ route('public.leaders.provinces', request()->except(['province','page'])) }}">
                 <span class="province-card-name">All provinces</span>
@@ -29,21 +24,47 @@
             @endforeach
         </div>
 
-        <div class="province-results-heading">
-            <div>
-                <h2>{{ request('province') ?: 'Leadership across all provinces' }}</h2>
-                <p>{{ request('province') ? 'Current employment postings in this province.' : 'Choose a province above or search the directory.' }}</p>
+        <div class="directory-toolbar all-leaders-toolbar">
+            <div class="toolbar-top">
+                <div class="result-count"><strong>{{ number_format($leaders->total()) }}</strong> matching profiles <span class="result-range">· Showing {{ $leaders->firstItem() ?? 0 }}–{{ $leaders->lastItem() ?? 0 }}</span></div>
+                <form class="directory-search" method="GET" action="{{ route('public.leaders.provinces') }}">
+                    @if(request('province'))<input type="hidden" name="province" value="{{ request('province') }}">@endif
+                    @foreach(request()->except(['q','page','province']) as $key => $value)
+                        @if(is_scalar($value))<input type="hidden" name="{{ $key }}" value="{{ $value }}">@endif
+                    @endforeach
+                    <input type="search" name="q" value="{{ request('q') }}" placeholder="Search leader name or current province…" aria-label="Search leader name or current province">
+                    <button type="submit">Search</button>
+                </form>
             </div>
-            <div class="result-count"><strong>{{ number_format($leaders->total()) }}</strong> matching profiles</div>
         </div>
 
-        <div class="directory-toolbar province-toolbar">
-            <form class="directory-search" method="GET" action="{{ route('public.leaders.provinces') }}">
-                @if(request('province'))<input type="hidden" name="province" value="{{ request('province') }}">@endif
-                <input type="search" name="q" value="{{ request('q') }}" placeholder="Search leader name or current province…" aria-label="Search leader name or current province">
-                <button type="submit">Search</button>
-            </form>
-        </div>
+        <div class="directory-layout all-leaders-layout">
+            <aside class="filter-panel directory-sidebar">
+                <div class="filter-heading"><h2>Refine results</h2><a href="{{ route('public.leaders.provinces', request()->only('province','q')) }}">Reset</a></div>
+                <form method="GET" action="{{ route('public.leaders.provinces') }}" id="provinceFilterForm">
+                    @if(request('province'))<input type="hidden" name="province" value="{{ request('province') }}">@endif
+                    <input type="hidden" name="q" value="{{ request('q') }}">
+                    <label class="filter-field">Rank
+                        <select name="rank"><option value="">All ranks</option>@foreach($filters['ranks'] as $v)<option value="{{ $v }}" @selected(request('rank')===$v)>{{ $v }}</option>@endforeach</select>
+                    </label>
+                    <label class="filter-field">Current position
+                        <select name="position"><option value="">All positions</option>@foreach($filters['positions'] as $v)<option value="{{ $v }}" @selected(request('position')===$v)>{{ $v }}</option>@endforeach</select>
+                    </label>
+                    <label class="filter-field">Gender
+                        <select name="gender"><option value="">All genders</option>@foreach($filters['genders'] as $v)<option value="{{ $v }}" @selected(request('gender')===$v)>{{ $v }}</option>@endforeach</select>
+                    </label>
+                    <div class="filter-field"><span>Age range</span><div class="age-fields"><input type="number" min="0" max="120" name="age_min" value="{{ request('age_min') }}" placeholder="Min"><input type="number" min="0" max="120" name="age_max" value="{{ request('age_max') }}" placeholder="Max"></div></div>
+                    <button class="btn btn-dark filter-submit" type="submit">Apply filters <span>→</span></button>
+                </form>
+            </aside>
+
+            <div class="results-area">
+                <div class="province-results-heading">
+                    <div>
+                        <h2>{{ request('province') ?: 'Leadership across all provinces' }}</h2>
+                        <p>{{ request('province') ? 'Current employment postings in this province.' : 'Choose a province above or refine the list using filters.' }}</p>
+                    </div>
+                </div>
 
         @if($leaders->count())
             <div class="leader-results province-leader-results">
@@ -78,6 +99,8 @@
         @else
             <div class="empty-state"><h2>No leaders found.</h2><p>Try another province or search term.</p><a class="btn btn-dark" href="{{ route('public.leaders.provinces') }}">Show all provinces</a></div>
         @endif
+            </div>
+        </div>
     </div>
 </section>
 @endsection
