@@ -34,7 +34,7 @@
                 <span class="province-card-name">All provinces</span>
             </a>
             @foreach($provinceCounts as $item)
-                <a class="province-card {{ request('province') === $item->province_of_employment ? 'selected' : '' }} {{ in_array($item->province_of_employment, $fullyUpdatedProvinces, true) ? 'province-card-complete' : '' }}" href="{{ route('public.leaders.provinces', array_merge(request()->except('page'), ['province' => $item->province_of_employment])) }}" @if(in_array($item->province_of_employment, $fullyUpdatedProvinces, true)) title="Full updates available" aria-label="{{ $item->province_of_employment }} — full updates available" @endif>
+                <a class="province-card {{ request('province') === $item->province_of_employment ? 'selected' : '' }} {{ ($item->province_of_employment === '-' || in_array($item->province_of_employment, $fullyUpdatedProvinces, true)) ? 'province-card-complete' : '' }}" href="{{ route('public.leaders.provinces', array_merge(request()->except('page'), ['province' => $item->province_of_employment])) }}" @if($item->province_of_employment === '-') title="Central Committee Member updates available" aria-label="Central Committee Member — updates available" @elseif(in_array($item->province_of_employment, $fullyUpdatedProvinces, true)) title="Full updates available" aria-label="{{ $item->province_of_employment }} — full updates available" @endif>
                     <span class="province-card-name">{{ $item->province_of_employment === '-' ? 'Central Committee Member' : $item->province_of_employment }}</span>
                 </a>
             @endforeach
