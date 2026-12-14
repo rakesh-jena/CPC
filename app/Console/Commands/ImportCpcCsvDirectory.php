@@ -41,9 +41,10 @@ class ImportCpcCsvDirectory extends Command
                 'offshore_assets','property_holdings','sent_down_youth','sent_down_location',
                 'sent_down_time_period','overseas_education','overseas_location',
                 'overseas_time_period','diplomatic_posting','foreign_languages',
-                'foreign_trips_post_2022'
+                'foreign_trips_post_2022','central_committee_member'
             ],
-            'header_hash' => '4a5b3aca938d8eac0054ff80ff4a4774a9c7953b3d1dfd9191d95727e238668e',
+            'header_hash' => '1001036befa4b71886072d74e2e5b7724d2f25ecbeb8ee67c03cab10d73ec36c',
+            'legacy_header_hash' => '4a5b3aca938d8eac0054ff80ff4a4774a9c7953b3d1dfd9191d95727e238668e',
             'key' => ['leader_id'],
             'numeric' => ['age','cpc_membership_year'],
         ],
@@ -261,14 +262,21 @@ class ImportCpcCsvDirectory extends Command
             }, $headers));
             $fingerprint = hash('sha256', $normalised);
 
-            if ($fingerprint !== $config['header_hash']) {
+            $fields = $config['fields'];
+            $isLegacyBiodataHeader = $dataset === 'biodata'
+                && isset($config['legacy_header_hash'])
+                && $fingerprint === $config['legacy_header_hash'];
+
+            if ($isLegacyBiodataHeader) {
+                $fields = array_slice($fields, 0, -1);
+            } elseif ($fingerprint !== $config['header_hash']) {
                 throw new RuntimeException(
-                    'Header layout does not match the approved template for ' . $dataset .
+                    'Header layout does not match an approved template for ' . $dataset .
                     '. Do not reorder or rename columns; verify the CSV template before importing.'
                 );
             }
 
-            if (count($headers) !== count($config['fields'])) {
+            if (count($headers) !== count($fields)) {
                 throw new RuntimeException('Unexpected number of columns.');
             }
 
@@ -281,12 +289,12 @@ class ImportCpcCsvDirectory extends Command
                 if ($values === [null] || $values === []) {
                     continue;
                 }
-                if (count($values) !== count($config['fields'])) {
-                    throw new RuntimeException("Line {$line}: expected " . count($config['fields']) . ' columns, found ' . count($values) . '.');
+                if (count($values) !== count($fields)) {
+                    throw new RuntimeException("Line {$line}: expected " . count($fields) . ' columns, found ' . count($values) . '.');
                 }
 
                 $row = [];
-                foreach ($config['fields'] as $index => $field) {
+                foreach ($fields as $index => $field) {
                     $value = isset($values[$index]) ? trim((string) $values[$index]) : null;
                     $row[$field] = $value === '' ? null : $value;
                 }
@@ -302,6 +310,18 @@ class ImportCpcCsvDirectory extends Command
                     if ($row[$field] !== null) {
                         $row[$field] = (int) $row[$field];
                     }
+                }
+
+                if ($dataset === 'biodata' && array_key_exists('central_committee_member', $row)) {
+                    $membership = strtolower((string) $row['central_committee_member']);
+                    if ($row['central_committee_member'] !== null && !in_array($membership, ['yes', 'no'], true)) {
+                        throw new RuntimeException(
+                            "Line {$line}: central_committee_member must be Yes or No; found '{$row['central_committee_member]}'."
+                        );
+                    }
+                    $row['central_committee_member'] = $row['central_committee_member'] === null
+                        ? null
+                        : $membership === 'yes';
                 }
 
                 $rows[] = $row;
