@@ -26,7 +26,6 @@
 
         <div class="directory-toolbar all-leaders-toolbar">
             <div class="toolbar-top">
-                <div class="result-count"><strong>{{ number_format($leaders->total()) }}</strong> matching profiles <span class="result-range">· Showing {{ $leaders->firstItem() ?? 0 }}–{{ $leaders->lastItem() ?? 0 }}</span></div>
                 <form class="directory-search" method="GET" action="{{ route('public.leaders.provinces') }}">
                     @if(request('province'))<input type="hidden" name="province" value="{{ request('province') }}">@endif
                     @foreach(request()->except(['q','page','province']) as $key => $value)
@@ -63,6 +62,7 @@
                     <div>
                         <h2>{{ request('province') ?: 'Leadership across all provinces' }}</h2>
                         <p>{{ request('province') ? 'Current employment postings in this province.' : 'Choose a province above or refine the list using filters.' }}</p>
+                        <p class="result-range">Showing {{ $leaders->firstItem() ?? 0 }}–{{ $leaders->lastItem() ?? 0 }}</p>
                     </div>
                 </div>
 
