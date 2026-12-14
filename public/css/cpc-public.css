@@ -3386,3 +3386,21 @@ textarea {
         letter-spacing: .8px;
     }
 }
+
+
+/* Public header: keep the ORCA logo compact and vertically balanced. */
+.site-header .orca-header-logo {
+   display: block;
+   width: 132px;
+   max-width: 100%;
+   height: 48px;
+   object-fit: contain;
+   object-position: left center
+}
+
+@media(max-width:650px) {
+   .site-header .orca-header-logo {
+      width: 112px;
+      height: 42px
+   }
+}
