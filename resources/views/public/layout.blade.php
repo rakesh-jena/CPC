@@ -27,7 +27,7 @@
         <nav class="main-nav" data-nav>
             <a href="{{ route('public.leaders.index') }}">All leadership</a>
             <a href="{{ route('public.leaders.provinces') }}">Browse provinces</a>
-            <a class="nav-cta" href="{{ route('public.leaders.provinces') }}">Access Database <span
+            <a class="nav-cta" href="{{ route('public.leaders.provinces') }}">Access Directory <span
                     aria-hidden="true">→</span></a>
         </nav>
     </div>
