@@ -3417,3 +3417,59 @@ textarea {
       width: min(240px, 100%)
    }
 }
+
+
+/* Header attribution and streamlined hero label. */
+.site-header {
+   height: auto;
+   min-height: 104px;
+}
+.site-header .nav-wrap {
+   min-height: 104px;
+}
+.site-header .brand-partners {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   justify-content: center;
+   gap: 2px;
+   padding: 8px 0;
+}
+.site-header .orca-header-logo {
+   width: 200px;
+   height: 48px;
+}
+.site-header .header-attribution {
+   display: block;
+   color: #687487;
+   font-size: 9px;
+   font-weight: 600;
+   line-height: 1.35;
+   letter-spacing: .15px;
+}
+.home-hero .hero-impact-rule {
+   min-height: 2px;
+   margin-bottom: 18px;
+}
+.home-hero .hero-impact-rule .eyebrow-line {
+   width: 38px;
+   height: 2px;
+   background: var(--orca-red);
+}
+@media(max-width:650px) {
+   .site-header,
+   .site-header .nav-wrap {
+      min-height: 94px;
+   }
+   .site-header .brand-partners {
+      gap: 1px;
+   }
+   .site-header .orca-header-logo {
+      width: 112px;
+      height: 42px;
+   }
+   .site-header .header-attribution {
+      font-size: 7px;
+      line-height: 1.3;
+   }
+}
