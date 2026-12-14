@@ -37,7 +37,10 @@ class LeaderController extends Controller
         if ($gender !== '') $query->whereRaw('trim(gender) = ?', [$gender]);
         if ($province !== '') $query->whereRaw('trim(province_of_employment) = ?', [$province]);
 
-        $leaders = $query->orderBy('english_name')->paginate(25)->withQueryString();
+        $sort = $request->input('sort', 'name_asc');
+        $sorts = ['name_asc' => ['english_name', 'asc'], 'name_desc' => ['english_name', 'desc'], 'id_asc' => ['leader_id', 'asc'], 'id_desc' => ['leader_id', 'desc'], 'status' => ['status', 'asc'], 'province' => ['province_of_employment', 'asc']];
+        $order = $sorts[$sort] ?? $sorts['name_asc'];
+        $leaders = $query->orderBy($order[0], $order[1])->paginate(25)->withQueryString();
         $statuses = DB::table('leaders')->select('status')->whereNotNull('status')->distinct()->orderBy('status')->pluck('status');
         $genders = DB::table('leaders')->select('gender')->whereNotNull('gender')->distinct()->orderBy('gender')->pluck('gender');
         $provinces = DB::table('leaders')->select('province_of_employment')->whereNotNull('province_of_employment')->distinct()->orderBy('province_of_employment')->pluck('province_of_employment');
