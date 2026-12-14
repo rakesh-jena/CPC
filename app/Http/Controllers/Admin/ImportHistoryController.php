@@ -10,7 +10,10 @@ class ImportHistoryController extends Controller {
         if($status!=='') $q->where('import_history.status',$status);
         if($dataset!=='') $q->where('import_history.dataset',$dataset);
         if($term!=='') $q->where(function($w)use($term){$w->where('import_history.filename','like','%'.$term.'%')->orWhere('users.name','like','%'.$term.'%')->orWhere('import_history.error_summary','like','%'.$term.'%');});
-        $imports=$q->orderByDesc('created_at')->paginate(30)->withQueryString();
+        $sort=$r->input('sort','newest');
+        $sorts=['newest'=>['import_history.created_at','desc'],'oldest'=>['import_history.created_at','asc'],'dataset'=>['import_history.dataset','asc'],'filename'=>['import_history.filename','asc'],'status'=>['import_history.status','asc'],'rows'=>['import_history.row_count','desc']];
+        $order=$sorts[$sort]??$sorts['newest'];
+        $imports=$q->orderBy($order[0],$order[1])->orderByDesc('import_history.id')->paginate(30)->withQueryString();
         $statuses=DB::table('import_history')->distinct()->orderBy('status')->pluck('status');
         $datasets=DB::table('import_history')->distinct()->orderBy('dataset')->pluck('dataset');
         return view('admin.imports.history',compact('imports','status','dataset','term','statuses','datasets'));
