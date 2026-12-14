@@ -14,7 +14,10 @@ class UserController extends Controller {
         if($term!=='') $query->where(function($w)use($term){$w->where('name','like','%'.$term.'%')->orWhere('email','like','%'.$term.'%');});
         if($role!=='') $query->where('role',$role);
         if($active!=='') $query->where('is_active',$active==='1');
-        $users=$query->orderBy('name')->paginate(25)->withQueryString();
+        $sort=$r->input('sort','name_asc');
+        $sorts=['name_asc'=>['name','asc'],'name_desc'=>['name','desc'],'email'=>['email','asc'],'role'=>['role','asc'],'newest'=>['created_at','desc'],'oldest'=>['created_at','asc']];
+        $order=$sorts[$sort]??$sorts['name_asc'];
+        $users=$query->orderBy($order[0],$order[1])->paginate(25)->withQueryString();
         return view('admin.users.index',compact('users','term','role','active'));
     }
     public function create(){ return view('admin.users.form',['user'=>null,'roles'=>$this->roles]); }
