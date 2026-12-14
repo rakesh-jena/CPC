@@ -16,7 +16,7 @@ class ImportHistoryController extends Controller {
         $imports=$q->orderBy($order[0],$order[1])->orderByDesc('import_history.id')->paginate(30)->withQueryString();
         $statuses=DB::table('import_history')->distinct()->orderBy('status')->pluck('status');
         $datasets=DB::table('import_history')->distinct()->orderBy('dataset')->pluck('dataset');
-        return view('admin.imports.history',compact('imports','status','dataset','term','statuses','datasets'));
+        return view('admin.imports.history',compact('imports','status','dataset','term','statuses','datasets','sort'));
     }
     public function show($id){ $import=DB::table('import_history')->leftJoin('users as u','u.id','=','import_history.user_id')->leftJoin('users as a','a.id','=','import_history.approved_by')->select('import_history.*','u.name as user_name','a.name as approver_name')->where('import_history.id',$id)->firstOrFail(); return view('admin.imports.history-show',compact('import')); }
 }
