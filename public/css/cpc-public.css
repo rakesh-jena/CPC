@@ -3300,3 +3300,51 @@ textarea {
         font-size: 13px;
     }
 }
+
+
+/* Prominent leader status indicator on individual profile headers. */
+.profile-heading .profile-tags .profile-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: .35px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .14);
+}
+.profile-heading .profile-status .status-indicator {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .18);
+}
+.profile-heading .profile-tags .profile-status.status-active {
+    color: #d9ffe5;
+    background: #146c3a;
+    border-color: #36a866;
+}
+.profile-heading .profile-tags .profile-status.status-inactive {
+    color: #fff3c4;
+    background: #8a6500;
+    border-color: #d6ad35;
+}
+.profile-heading .profile-tags .profile-status.status-other {
+    color: #ffe1e1;
+    background: #a51f2b;
+    border-color: #e05a64;
+}
+@media(max-width:520px) {
+    .profile-heading .profile-tags .profile-status {
+        min-height: 35px;
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+}
