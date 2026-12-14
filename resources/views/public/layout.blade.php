@@ -20,7 +20,7 @@
             aria-label="Organisation for Research on China and Asia">
             <img class="orca-header-logo" src="{{ asset('images/ORCA Logo.png') }}"
                 alt="Organisation for Research on China and Asia (ORCA)">
-            <span class="header-attribution">Product of Organisation for Research on China and Asia (ORCA)<br>and ORCA Consultancy</span>
+            <span class="header-attribution">Developed by ORCA and ORCA Consultancy</span>
         </a>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
             data-nav-toggle><span></span><span></span><span></span></button>
@@ -37,7 +37,7 @@
 
 <footer class="site-footer">
     <div class="container footer-inner">
-        <small class="copyright">© {{ date('Y') }} ORCA and ORCA Consultancy</small>
+        <small class="footer-credit">Created by: Rahul Karan Reddy</small>
     </div>
 </footer>
 <script src="{{ asset('js/cpc-public.js') }}" defer></script>
