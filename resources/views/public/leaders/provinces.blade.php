@@ -35,7 +35,7 @@
             </a>
             @foreach($provinceCounts as $item)
                 <a class="province-card {{ request('province') === $item->province_of_employment ? 'selected' : '' }} {{ in_array($item->province_of_employment, $fullyUpdatedProvinces, true) ? 'province-card-complete' : '' }}" href="{{ route('public.leaders.provinces', array_merge(request()->except('page'), ['province' => $item->province_of_employment])) }}" @if(in_array($item->province_of_employment, $fullyUpdatedProvinces, true)) title="Full updates available" aria-label="{{ $item->province_of_employment }} — full updates available" @endif>
-                    <span class="province-card-name">{{ $item->province_of_employment }}</span>
+                    <span class="province-card-name">{{ $item->province_of_employment === '-' ? 'Central Committee Member' : $item->province_of_employment }}</span>
                 </a>
             @endforeach
         </div>
@@ -68,15 +68,6 @@
                     <label class="filter-field">Gender
                         <select name="gender"><option value="">All genders</option>@foreach($filters['genders'] as $v)<option value="{{ $v }}" @selected(request('gender')===$v)>{{ $v }}</option>@endforeach</select>
                     </label>
-                    @if(request('province') === '-')
-                    <label class="filter-field">Central Committee Member
-                        <select name="central_committee_member">
-                            <option value="">All leaders</option>
-                            <option value="yes" @selected(request('central_committee_member') === 'yes')>Yes</option>
-                            <option value="no" @selected(request('central_committee_member') === 'no')>No</option>
-                        </select>
-                    </label>
-                    @endif
                     <div class="filter-field"><span>Age range</span><div class="age-fields"><input type="number" min="0" max="120" name="age_min" value="{{ request('age_min') }}" placeholder="Min"><input type="number" min="0" max="120" name="age_max" value="{{ request('age_max') }}" placeholder="Max"></div></div>
                     <button class="btn btn-dark filter-submit" type="submit">Apply filters <span>→</span></button>
                 </form>
@@ -85,8 +76,8 @@
             <div class="results-area">
                 <div class="province-results-heading">
                     <div>
-                        <h2>{{ request('province') ?: 'Leadership across all provinces' }}</h2>
-                        <p>{{ request('province') ? 'Current employment postings in this province.' : 'Choose a province above or refine the list using filters.' }}</p>
+                        <h2>{{ request('province') === '-' ? 'Central Committee Member' : (request('province') ?: 'Leadership across all provinces') }}</h2>
+                        <p>{{ request('province') === '-' ? 'Leaders listed under Central Committee Member.' : (request('province') ? 'Current employment postings in this province.' : 'Choose a province above or refine the list using filters.') }}</p>
                         <p class="result-range">Showing {{ $leaders->firstItem() ?? 0 }}–{{ $leaders->lastItem() ?? 0 }}</p>
                     </div>
                 </div>
