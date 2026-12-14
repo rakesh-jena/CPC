@@ -3473,3 +3473,25 @@ textarea {
       line-height: 1.3;
    }
 }
+
+
+/* Province page shares the full directory filter layout. */
+.province-directory-section .directory-layout {
+    margin-top: 0;
+}
+.province-directory-section .province-grid {
+    margin-bottom: 24px;
+}
+.province-directory-section .province-results-heading {
+    margin: 0 0 18px;
+}
+.province-directory-section .province-results-heading h2 {
+    font: 600 30px/1.2 var(--serif);
+    margin: 0 0 6px;
+    color: var(--navy);
+}
+@media(max-width:700px) {
+    .province-directory-section .province-grid {
+        margin-bottom: 20px;
+    }
+}
